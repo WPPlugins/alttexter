@@ -1,0 +1,532 @@
+/* AUTO-GENERATED from design-system/tokens.css — do not edit. Run: node scripts/sync-design-tokens.mjs */
+/**
+ * aixplugins design tokens — single source of truth.
+ *
+ * Consumed by:
+ *   - Next.js site (`api/app/globals.css` imports a synced copy)
+ *   - AltTexter admin (`alttexter/assets/css/aix-tokens.css`)
+ *   - ClientCrafter admin + React UI (`clientcrafter/assets/css/aix-tokens.css`,
+ *     `clientcrafter/ui/src/aix-tokens.css`)
+ *
+ * Sync: `node scripts/sync-design-tokens.mjs` (also documented in
+ * docs/design-system.md and docs/packaging-plugin-zips.md).
+ *
+ * Namespace: --aix-*
+ * Product accents: [data-product="alttexter"|"clientcrafter"] or plugin scopes.
+ */
+
+:root {
+  /* ── Colour · light ───────────────────────────────────────────────────── */
+  --aix-bg: #ffffff;
+  --aix-bg-subtle: #f5f5f7;
+  --aix-bg-muted: #ececf0;
+  --aix-surface: #ffffff;
+  --aix-surface-raised: #fafafa;
+  --aix-surface-glass: rgba(255, 255, 255, 0.72);
+
+  --aix-fg: #1d1d1f;
+  --aix-fg-secondary: #424245;
+  --aix-muted: #636366; /* 5.99:1 on #fff, 5.25:1 on WP #f0f0f0 */
+  --aix-placeholder: #6e6e73; /* 5.07:1 on #fff */
+  --aix-fg-on-accent: #ffffff;
+
+  --aix-border: #d2d2d7;
+  --aix-border-soft: rgba(29, 29, 31, 0.08);
+  --aix-border-strong: rgba(29, 29, 31, 0.16);
+  /* Form-control outline: >= 3:1 against the surface (WCAG 1.4.11) */
+  --aix-border-input: #8e8e93;
+
+  /* Text placed straight on the WordPress admin page (#f0f0f0), which stays
+     light even when plugin surfaces switch to dark. Never overridden. */
+  --aix-wp-page-fg: #1d2327; /* 13.9:1 on #f0f0f0 */
+  --aix-wp-page-muted: #50575e; /* 6.43:1 on #f0f0f0 */
+
+  --aix-overlay: rgba(29, 29, 31, 0.4);
+  --aix-hairline: rgba(29, 29, 31, 0.06);
+
+  /* Brand accent (aixplugins default = emerald) */
+  --aix-accent: #0a6650;
+  --aix-accent-hover: #074f3d;
+  --aix-accent-active: #053d2f;
+  --aix-accent-mid: #0d8a6a;
+  --aix-accent-bright: #12a37a;
+  --aix-accent-soft: #e6f5f0;
+  --aix-accent-glow: rgba(10, 102, 80, 0.22);
+  --aix-accent-border: rgba(10, 102, 80, 0.2);
+
+  /* Semantic */
+  --aix-success: #0a6650;
+  --aix-success-soft: #e6f5f0;
+  --aix-warn: #b45309;
+  --aix-warn-soft: #fff7ed;
+  --aix-warn-border: #fdba74;
+  --aix-danger: #b42318;
+  --aix-fg-on-danger: #ffffff; /* 6.57:1 on #b42318 */
+  --aix-danger-soft: #fef2f2;
+  --aix-info: #1d4ed8;
+  --aix-info-soft: #eff6ff;
+
+  /* Soft product tints (restrained — not rainbow blocks) */
+  --aix-tint-1: #f0faf6;
+  --aix-tint-2: #f3f6fb;
+  --aix-tint-3: #f7f5f2;
+  --aix-tint-4: #f5f3f8;
+
+  /* ── Typography ───────────────────────────────────────────────────────── */
+  --aix-font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --aix-font-display: var(--aix-font-sans);
+  --aix-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+
+  --aix-text-xs: 0.75rem; /* 12 */
+  --aix-text-sm: 0.875rem; /* 14 */
+  --aix-text-md: 1rem; /* 16 */
+  --aix-text-lg: 1.125rem; /* 18 */
+  --aix-text-xl: 1.25rem; /* 20 */
+  --aix-text-2xl: 1.5rem; /* 24 */
+  --aix-text-3xl: 2rem; /* 32 */
+  --aix-text-4xl: 2.75rem; /* 44 */
+  --aix-text-5xl: 3.5rem; /* 56 */
+  --aix-text-6xl: 4.5rem; /* 72 */
+
+  --aix-leading-tight: 1.05;
+  --aix-leading-snug: 1.25;
+  --aix-leading-normal: 1.5;
+  --aix-leading-relaxed: 1.65;
+
+  --aix-tracking-tight: -0.035em;
+  --aix-tracking-display: -0.045em;
+  --aix-tracking-normal: 0;
+  --aix-tracking-wide: 0.06em;
+
+  --aix-weight-regular: 400;
+  --aix-weight-medium: 500;
+  --aix-weight-semibold: 600;
+  --aix-weight-bold: 700;
+
+  /* ── Spacing (4px base) ───────────────────────────────────────────────── */
+  --aix-space-1: 0.25rem;
+  --aix-space-2: 0.5rem;
+  --aix-space-3: 0.75rem;
+  --aix-space-4: 1rem;
+  --aix-space-5: 1.25rem;
+  --aix-space-6: 1.5rem;
+  --aix-space-8: 2rem;
+  --aix-space-10: 2.5rem;
+  --aix-space-12: 3rem;
+  --aix-space-16: 4rem;
+  --aix-space-20: 5rem;
+  --aix-space-24: 6rem;
+
+  /* ── Radius ───────────────────────────────────────────────────────────── */
+  --aix-radius-xs: 0.375rem;
+  --aix-radius-sm: 0.5rem;
+  --aix-radius: 0.75rem;
+  --aix-radius-md: 1rem;
+  --aix-radius-lg: 1.25rem;
+  --aix-radius-xl: 1.75rem;
+  --aix-radius-pill: 999px;
+
+  /* ── Shadow / depth ───────────────────────────────────────────────────── */
+  --aix-shadow-xs: 0 1px 2px rgba(29, 29, 31, 0.04);
+  --aix-shadow-sm: 0 2px 8px rgba(29, 29, 31, 0.06),
+    0 1px 2px rgba(29, 29, 31, 0.04);
+  --aix-shadow: 0 8px 24px rgba(29, 29, 31, 0.08),
+    0 2px 6px rgba(29, 29, 31, 0.04);
+  --aix-shadow-lg: 0 20px 48px rgba(29, 29, 31, 0.12),
+    0 4px 12px rgba(29, 29, 31, 0.06);
+  --aix-shadow-xl: 0 32px 80px rgba(29, 29, 31, 0.16),
+    0 8px 24px rgba(29, 29, 31, 0.08);
+  --aix-shadow-accent: 0 12px 32px var(--aix-accent-glow);
+  --aix-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  /* ── Motion ───────────────────────────────────────────────────────────── */
+  --aix-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --aix-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --aix-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --aix-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --aix-duration-instant: 80ms;
+  --aix-duration-fast: 150ms;
+  --aix-duration: 220ms;
+  --aix-duration-moderate: 320ms;
+  --aix-duration-slow: 480ms;
+  --aix-duration-slower: 700ms;
+  --aix-duration-theme: 380ms;
+  --aix-reveal-distance: 1.25rem;
+  --aix-reveal-scale: 0.98;
+  --aix-stagger: 70ms;
+  --aix-parallax-shift: 18px;
+
+  /* ── Ambient atmosphere (site; GPU-cheap; scale with intensity) ────────── */
+  --aix-ambient-intensity: 1;
+  --aix-ambient-aurora-opacity: calc(0.42 * var(--aix-ambient-intensity));
+  --aix-ambient-grain-opacity: calc(0.035 * var(--aix-ambient-intensity));
+  --aix-ambient-grid-opacity: calc(0.045 * var(--aix-ambient-intensity));
+  --aix-ambient-spotlight-opacity: calc(0.16 * var(--aix-ambient-intensity));
+  --aix-ambient-drift-duration: 28s;
+
+  /* ── Layout ───────────────────────────────────────────────────────────── */
+  --aix-max: 72rem;
+  --aix-max-narrow: 42rem;
+  --aix-max-wide: 80rem;
+  --aix-header-h: 4rem;
+
+  /* ── Breakpoints (reference; media queries still use literals) ─────────── */
+  --aix-bp-sm: 520px;
+  --aix-bp-md: 768px;
+  --aix-bp-lg: 960px;
+  --aix-bp-xl: 1200px;
+
+  /* ── Gradients ────────────────────────────────────────────────────────── */
+  --aix-gradient-cta: linear-gradient(
+    135deg,
+    var(--aix-accent-bright) 0%,
+    var(--aix-accent) 55%,
+    var(--aix-accent-hover) 100%
+  );
+  --aix-gradient-hero: linear-gradient(
+    180deg,
+    var(--aix-bg-subtle) 0%,
+    var(--aix-bg) 55%,
+    var(--aix-bg) 100%
+  );
+  --aix-gradient-dark: linear-gradient(
+    160deg,
+    #1d1d1f 0%,
+    #2c2c2e 45%,
+    #1d1d1f 100%
+  );
+  --aix-gradient-mesh: radial-gradient(
+      ellipse 80% 60% at 20% -10%,
+      color-mix(in srgb, var(--aix-accent) 14%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 90% 10%,
+      rgba(29, 29, 31, 0.04),
+      transparent 50%
+    );
+
+  /* ── Focus ────────────────────────────────────────────────────────────── */
+  --aix-focus-ring: 0 0 0 3px var(--aix-accent-glow);
+  --aix-focus-outline: 2px solid var(--aix-accent-mid);
+
+  /* ── Site aliases (legacy globals.css variable names) ─────────────────── */
+  --bg: var(--aix-bg);
+  --bg-deep: var(--aix-bg-subtle);
+  --surface: var(--aix-surface);
+  --surface-raised: var(--aix-surface-raised);
+  --surface-tinted: var(--aix-bg-subtle);
+  --navy: var(--aix-fg);
+  --fg: var(--aix-fg);
+  --ink: var(--aix-fg);
+  --muted: var(--aix-muted);
+  --accent: var(--aix-accent);
+  --accent-hover: var(--aix-accent-hover);
+  --accent-soft: var(--aix-accent-soft);
+  --accent-glow: var(--aix-accent-glow);
+  --accent-mid: var(--aix-accent-mid);
+  --accent-bright: var(--aix-accent-bright);
+  --border: var(--aix-border);
+  --border-soft: var(--aix-border-soft);
+  --border-accent: var(--aix-accent-border);
+  --radius: var(--aix-radius-md);
+  --radius-sm: var(--aix-radius-sm);
+  --radius-lg: var(--aix-radius-lg);
+  --radius-card: var(--aix-radius-xl);
+  --shadow-sm: var(--aix-shadow-sm);
+  --shadow: var(--aix-shadow);
+  --shadow-lg: var(--aix-shadow-lg);
+  --shadow-accent: var(--aix-shadow-accent);
+  --shadow-inset-highlight: var(--aix-shadow-inset);
+  --max: var(--aix-max);
+  --font-sans: var(--aix-font-sans);
+  --font-display: var(--aix-font-display);
+  --ease-out: var(--aix-ease-out);
+  --ease-smooth: var(--aix-ease-smooth);
+  --duration-interactive: var(--aix-duration);
+  --gradient-cta: var(--aix-gradient-cta);
+  --gradient-text: linear-gradient(
+    135deg,
+    var(--aix-accent-mid) 0%,
+    var(--aix-accent) 100%
+  );
+  --hero-gradient: var(--aix-gradient-hero);
+  --ink-on-color: var(--aix-fg);
+
+  /* Soft stand-ins for former vibrant card colours */
+  --card-yellow: var(--aix-tint-3);
+  --card-cyan: var(--aix-tint-2);
+  --card-mint: var(--aix-tint-1);
+  --card-orchid: var(--aix-tint-4);
+  --card-orange: var(--aix-tint-3);
+  --card-coral: var(--aix-danger-soft);
+  --hero-plum: var(--aix-fg);
+  --hero-plum-deep: #0a0a0b;
+}
+
+/* ── Dark theme ─────────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --aix-bg: #000000;
+    --aix-bg-subtle: #0c0c0e;
+    --aix-bg-muted: #161618;
+    --aix-surface: #121214;
+    --aix-surface-raised: #1c1c1e;
+    --aix-surface-glass: rgba(18, 18, 20, 0.78);
+
+    --aix-fg: #f5f5f7;
+    --aix-fg-secondary: #d2d2d7;
+    --aix-muted: #b0b0b5; /* 8.66:1 on #121214 */
+    --aix-placeholder: #8e8e93; /* 5.74:1 on #121214 */
+
+    --aix-border: #3a3a3c;
+    --aix-border-soft: rgba(255, 255, 255, 0.1);
+    --aix-border-strong: rgba(255, 255, 255, 0.18);
+    --aix-border-input: #6e6e73; /* 3.69:1 on #121214 */
+    --aix-overlay: rgba(0, 0, 0, 0.55);
+    --aix-hairline: rgba(255, 255, 255, 0.08);
+
+    --aix-accent: #34d399;
+    --aix-accent-hover: #6ee7b7;
+    --aix-accent-active: #10b981;
+    --aix-accent-mid: #34d399;
+    --aix-accent-bright: #6ee7b7;
+    --aix-accent-soft: rgba(52, 211, 153, 0.14);
+    --aix-accent-glow: rgba(52, 211, 153, 0.28);
+    --aix-accent-border: rgba(52, 211, 153, 0.28);
+    --aix-fg-on-accent: #04140f;
+
+    --aix-success: #34d399;
+    --aix-success-soft: rgba(52, 211, 153, 0.14);
+    --aix-warn: #fbbf24;
+    --aix-warn-soft: rgba(251, 191, 36, 0.12);
+    --aix-warn-border: rgba(251, 191, 36, 0.35);
+    --aix-danger: #f87171;
+    --aix-fg-on-danger: #1a0505; /* 7.11:1 on #f87171 */
+    --aix-danger-soft: rgba(248, 113, 113, 0.14);
+    --aix-info: #60a5fa;
+    --aix-info-soft: rgba(96, 165, 250, 0.14);
+
+    --aix-tint-1: #0f1a16;
+    --aix-tint-2: #12151c;
+    --aix-tint-3: #181612;
+    --aix-tint-4: #16131c;
+
+    --aix-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --aix-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+    --aix-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    --aix-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+    --aix-shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.6);
+    --aix-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    --aix-gradient-hero: linear-gradient(
+      180deg,
+      #0c0c0e 0%,
+      #000000 60%,
+      #000000 100%
+    );
+    --aix-gradient-mesh: radial-gradient(
+        ellipse 80% 60% at 20% -10%,
+        color-mix(in srgb, var(--aix-accent) 18%, transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 90% 10%,
+        rgba(255, 255, 255, 0.04),
+        transparent 50%
+      );
+
+    --aix-ambient-aurora-opacity: calc(0.55 * var(--aix-ambient-intensity));
+    --aix-ambient-grain-opacity: calc(0.055 * var(--aix-ambient-intensity));
+    --aix-ambient-grid-opacity: calc(0.06 * var(--aix-ambient-intensity));
+    --aix-ambient-spotlight-opacity: calc(0.22 * var(--aix-ambient-intensity));
+  }
+}
+
+[data-theme="dark"] {
+  --aix-bg: #000000;
+  --aix-bg-subtle: #0c0c0e;
+  --aix-bg-muted: #161618;
+  --aix-surface: #121214;
+  --aix-surface-raised: #1c1c1e;
+  --aix-surface-glass: rgba(18, 18, 20, 0.78);
+
+  --aix-fg: #f5f5f7;
+  --aix-fg-secondary: #d2d2d7;
+  --aix-muted: #b0b0b5; /* 8.66:1 on #121214 */
+  --aix-placeholder: #8e8e93; /* 5.74:1 on #121214 */
+
+  --aix-border: #3a3a3c;
+  --aix-border-soft: rgba(255, 255, 255, 0.1);
+  --aix-border-strong: rgba(255, 255, 255, 0.18);
+  --aix-border-input: #6e6e73; /* 3.69:1 on #121214 */
+  --aix-overlay: rgba(0, 0, 0, 0.55);
+  --aix-hairline: rgba(255, 255, 255, 0.08);
+
+  --aix-accent: #34d399;
+  --aix-accent-hover: #6ee7b7;
+  --aix-accent-active: #10b981;
+  --aix-accent-mid: #34d399;
+  --aix-accent-bright: #6ee7b7;
+  --aix-accent-soft: rgba(52, 211, 153, 0.14);
+  --aix-accent-glow: rgba(52, 211, 153, 0.28);
+  --aix-accent-border: rgba(52, 211, 153, 0.28);
+  --aix-fg-on-accent: #04140f;
+
+  --aix-success: #34d399;
+  --aix-success-soft: rgba(52, 211, 153, 0.14);
+  --aix-warn: #fbbf24;
+  --aix-warn-soft: rgba(251, 191, 36, 0.12);
+  --aix-warn-border: rgba(251, 191, 36, 0.35);
+  --aix-danger: #f87171;
+  --aix-fg-on-danger: #1a0505; /* 7.11:1 on #f87171 */
+  --aix-danger-soft: rgba(248, 113, 113, 0.14);
+  --aix-info: #60a5fa;
+  --aix-info-soft: rgba(96, 165, 250, 0.14);
+
+  --aix-tint-1: #0f1a16;
+  --aix-tint-2: #12151c;
+  --aix-tint-3: #181612;
+  --aix-tint-4: #16131c;
+
+  --aix-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --aix-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --aix-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  --aix-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+  --aix-shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.6);
+  --aix-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --aix-gradient-hero: linear-gradient(
+    180deg,
+    #0c0c0e 0%,
+    #000000 60%,
+    #000000 100%
+  );
+  --aix-gradient-mesh: radial-gradient(
+      ellipse 80% 60% at 20% -10%,
+      color-mix(in srgb, var(--aix-accent) 18%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 90% 10%,
+      rgba(255, 255, 255, 0.04),
+      transparent 50%
+    );
+
+  --aix-ambient-aurora-opacity: calc(0.55 * var(--aix-ambient-intensity));
+  --aix-ambient-grain-opacity: calc(0.055 * var(--aix-ambient-intensity));
+  --aix-ambient-grid-opacity: calc(0.06 * var(--aix-ambient-intensity));
+  --aix-ambient-spotlight-opacity: calc(0.22 * var(--aix-ambient-intensity));
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+
+/* ── Product accent overrides ───────────────────────────────────────────── */
+[data-product="alttexter"],
+.aix-product--alttexter {
+  --aix-accent: #0a6650;
+  --aix-accent-hover: #074f3d;
+  --aix-accent-active: #053d2f;
+  --aix-accent-mid: #0d8a6a;
+  --aix-accent-bright: #12a37a;
+  --aix-accent-soft: #e6f5f0;
+  --aix-accent-glow: rgba(10, 102, 80, 0.22);
+  --aix-accent-border: rgba(10, 102, 80, 0.2);
+  --aix-fg-on-accent: #ffffff;
+  --aix-gradient-cta: linear-gradient(
+    135deg,
+    #12a37a 0%,
+    #0a6650 55%,
+    #074f3d 100%
+  );
+}
+
+[data-product="clientcrafter"],
+.aix-product--clientcrafter {
+  --aix-accent: #1d4ed8;
+  --aix-accent-hover: #1e40af;
+  --aix-accent-active: #1e3a8a;
+  --aix-accent-mid: #3b82f6;
+  --aix-accent-bright: #60a5fa;
+  --aix-accent-soft: #eff6ff;
+  --aix-accent-glow: rgba(29, 78, 216, 0.22);
+  --aix-accent-border: rgba(29, 78, 216, 0.22);
+  --aix-fg-on-accent: #ffffff;
+  --aix-gradient-cta: linear-gradient(
+    135deg,
+    #60a5fa 0%,
+    #1d4ed8 55%,
+    #1e40af 100%
+  );
+}
+
+/* Dark product accents (forced theme + system preference) */
+[data-theme="dark"] [data-product="alttexter"],
+[data-theme="dark"].aix-product--alttexter,
+[data-product="alttexter"][data-theme="dark"] {
+  --aix-accent: #34d399;
+  --aix-accent-hover: #6ee7b7;
+  --aix-accent-active: #10b981;
+  --aix-accent-mid: #34d399;
+  --aix-accent-bright: #6ee7b7;
+  --aix-accent-soft: rgba(52, 211, 153, 0.14);
+  --aix-accent-glow: rgba(52, 211, 153, 0.28);
+  --aix-accent-border: rgba(52, 211, 153, 0.28);
+  --aix-fg-on-accent: #04140f;
+}
+
+[data-theme="dark"] [data-product="clientcrafter"],
+[data-theme="dark"].aix-product--clientcrafter,
+[data-product="clientcrafter"][data-theme="dark"] {
+  --aix-accent: #60a5fa;
+  --aix-accent-hover: #93c5fd;
+  --aix-accent-active: #3b82f6;
+  --aix-accent-mid: #60a5fa;
+  --aix-accent-bright: #93c5fd;
+  --aix-accent-soft: rgba(96, 165, 250, 0.14);
+  --aix-accent-glow: rgba(96, 165, 250, 0.28);
+  --aix-accent-border: rgba(96, 165, 250, 0.28);
+  --aix-fg-on-accent: #0a1628;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-product="alttexter"],
+  :root:not([data-theme="light"]) .aix-product--alttexter {
+    --aix-accent: #34d399;
+    --aix-accent-hover: #6ee7b7;
+    --aix-accent-active: #10b981;
+    --aix-accent-mid: #34d399;
+    --aix-accent-bright: #6ee7b7;
+    --aix-accent-soft: rgba(52, 211, 153, 0.14);
+    --aix-accent-glow: rgba(52, 211, 153, 0.28);
+    --aix-accent-border: rgba(52, 211, 153, 0.28);
+    --aix-fg-on-accent: #04140f;
+  }
+
+  :root:not([data-theme="light"]) [data-product="clientcrafter"],
+  :root:not([data-theme="light"]) .aix-product--clientcrafter {
+    --aix-accent: #60a5fa;
+    --aix-accent-hover: #93c5fd;
+    --aix-accent-active: #3b82f6;
+    --aix-accent-mid: #60a5fa;
+    --aix-accent-bright: #93c5fd;
+    --aix-accent-soft: rgba(96, 165, 250, 0.14);
+    --aix-accent-glow: rgba(96, 165, 250, 0.28);
+    --aix-accent-border: rgba(96, 165, 250, 0.28);
+    --aix-fg-on-accent: #0a1628;
+  }
+}

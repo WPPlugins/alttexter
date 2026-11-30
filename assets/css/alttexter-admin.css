@@ -1,0 +1,895 @@
+/* =============================================================================
+   AltTexter admin CSS — v2
+   Scoped to .alttexter-app for plugin screens; lighter selectors for the
+   media modal / attachment fields which live outside that wrapper.
+   ============================================================================= */
+
+/* ── Design tokens → shared aix system (see design-system/tokens.css) ────── */
+.alttexter-app {
+    /* Product accent + legacy --altx-* aliases for existing rules */
+    --altx-bg:           var(--aix-bg-subtle);
+    --altx-bg-raised:    var(--aix-surface-raised);
+    --altx-surface:      var(--aix-surface);
+    --altx-fg:           var(--aix-fg);
+    --altx-muted:        var(--aix-muted);
+    --altx-accent:       var(--aix-accent);
+    --altx-accent-hover: var(--aix-accent-hover);
+    --altx-accent-mid:   var(--aix-accent-mid);
+    --altx-accent-soft:  var(--aix-accent-soft);
+    --altx-accent-glow:  var(--aix-accent-glow);
+    --altx-border:       var(--aix-border);
+    --altx-border-soft:  var(--aix-border-soft);
+    --altx-warn-bg:      var(--aix-warn-soft);
+    --altx-warn-border:  var(--aix-warn-border);
+    --altx-radius:       var(--aix-radius);
+    --altx-radius-sm:    var(--aix-radius-sm);
+    --altx-shadow-sm:    var(--aix-shadow-sm);
+    --altx-shadow:       var(--aix-shadow);
+    --altx-ease:         var(--aix-ease-out);
+    --altx-score:        0;
+    max-width: none;
+    font-family: var(--aix-font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+.alttexter-app .alttexter-card {
+    border-radius: var(--aix-radius);
+}
+
+/* ── App shell widths ────────────────────────────────────────────────────── */
+.alttexter-app.alttexter-review,
+.alttexter-app.alttexter-audit {
+    max-width: 78rem;
+}
+
+.alttexter-app.alttexter-settings,
+.alttexter-app.alttexter-network {
+    max-width: 52rem;
+}
+
+/* ── Lead paragraph ──────────────────────────────────────────────────────── */
+.alttexter-app__lead {
+    margin: 0.35rem 0 1.5rem;
+    max-width: 44rem;
+    /* Sits on the WP admin page, which stays light in OS dark mode. */
+    color: var(--aix-wp-page-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.alttexter-app .alttexter-card {
+    margin: 0 0 1.25rem;
+    padding: 1.35rem 1.5rem;
+    background: var(--altx-surface);
+    border: 1px solid var(--altx-border-soft);
+    border-radius: var(--altx-radius);
+    box-shadow: var(--altx-shadow-sm);
+    color: var(--altx-fg);
+    transition: box-shadow 0.2s var(--altx-ease);
+}
+
+/* WP core colours headings/labels for a light page (`.wrap h1` = #1d2327);
+   cards may be dark, so colour them from tokens. */
+.alttexter-app .alttexter-card :is(h1, h2, h3, h4, h5, h6, legend, label, th) {
+    color: var(--altx-fg);
+}
+
+.alttexter-app .alttexter-card .description {
+    color: var(--altx-muted);
+}
+
+/* WP admin link blue (#3858e9 / #2271b1) is too dark on dark cards. */
+.alttexter-app .alttexter-card a:not(.button, .page-numbers, :is(.notice, .fs-notice) a),
+.alttexter-app .alttexter-settings-form a:not(.button) {
+    color: var(--altx-accent);
+}
+
+/* WP list tables inside cards (stay white otherwise). */
+.alttexter-app .alttexter-card .widefat {
+    background: var(--altx-surface);
+    border-color: var(--altx-border-soft);
+    color: var(--altx-fg);
+}
+
+.alttexter-app .alttexter-card .widefat :is(th, td) {
+    border-color: var(--altx-border-soft);
+    color: var(--altx-fg);
+}
+
+.alttexter-app .alttexter-card .widefat :is(td, th) :is(p, strong, span:not(.screen-reader-text)) {
+    color: inherit;
+}
+
+.alttexter-app .alttexter-card .widefat td .description {
+    color: var(--altx-muted);
+}
+
+.alttexter-app .alttexter-card .widefat a:not(.button) {
+    color: var(--altx-accent);
+}
+
+.alttexter-app .alttexter-card .striped > tbody > :nth-child(odd),
+.alttexter-app .alttexter-card .widefat .alternate {
+    background: var(--altx-bg-raised);
+}
+
+.alttexter-app .alttexter-card .striped > tbody > :nth-child(even) {
+    background: var(--altx-surface);
+}
+
+.alttexter-app .alttexter-card:hover {
+    box-shadow: var(--altx-shadow);
+}
+
+.alttexter-app .alttexter-card__title {
+    margin: 0 0 0.85rem;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--altx-fg);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+.alttexter-app .alttexter-card > p:first-child:last-child,
+.alttexter-app .alttexter-card > p.description {
+    color: var(--altx-muted);
+}
+
+/* ── Pill badges ─────────────────────────────────────────────────────────── */
+.alttexter-app .alttexter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+    padding: 0.2rem 0.7rem 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+}
+
+.alttexter-app .alttexter-pill::before {
+    content: "";
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.alttexter-app .alttexter-pill--connected {
+    color: var(--aix-success); /* 6.17:1 light; ~9:1 dark */
+    background: var(--altx-accent-soft);
+    border: 1px solid rgba(10, 102, 80, 0.2);
+}
+
+.alttexter-app .alttexter-pill--connected::before {
+    background: #0a6650;
+}
+
+.alttexter-app .alttexter-pill--disconnected {
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid rgba(146, 64, 14, 0.2);
+}
+
+.alttexter-app .alttexter-pill--disconnected::before {
+    background: #d97706;
+}
+
+.alttexter-app .alttexter-pill--unlimited {
+    color: var(--altx-accent);
+    background: var(--altx-accent-soft);
+    border: 1px solid rgba(10, 102, 80, 0.2);
+}
+
+.alttexter-app .alttexter-pill--unlimited::before {
+    background: var(--altx-accent);
+}
+
+/* ── Credit meter ────────────────────────────────────────────────────────── */
+.alttexter-app .alttexter-credit-meter {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    height: 0.5rem;
+    margin: 0.35rem 0 0.85rem;
+    border: none;
+    border-radius: 999px;
+    background: #e4ede8;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.alttexter-app .alttexter-credit-meter::-webkit-meter-bar {
+    background: #e4ede8;
+    border: none;
+    border-radius: 999px;
+}
+
+.alttexter-app .alttexter-credit-meter::-webkit-meter-optimum-value {
+    background: linear-gradient(90deg, var(--altx-accent-mid), var(--altx-accent));
+    border-radius: 999px;
+}
+
+.alttexter-app .alttexter-credit-meter::-webkit-meter-suboptimum-value {
+    background: #f59e0b;
+    border-radius: 999px;
+}
+
+.alttexter-app .alttexter-credit-meter::-webkit-meter-even-less-good-value {
+    background: #ef4444;
+    border-radius: 999px;
+}
+
+.alttexter-app .alttexter-credit-meter::-moz-meter-bar {
+    background: linear-gradient(90deg, var(--altx-accent-mid), var(--altx-accent));
+    border-radius: 999px;
+}
+
+.alttexter-app .alttexter-credit-label {
+    margin: 0 0 0.5rem;
+    color: var(--altx-muted);
+    font-size: 13px;
+}
+
+.alttexter-app .alttexter-credit-label--warn {
+    color: var(--aix-warn);
+}
+
+/* ── Connection card ─────────────────────────────────────────────────────── */
+.alttexter-app .alttexter-connection-card form {
+    display: inline-block;
+    margin: 0.5rem 0.6rem 0 0;
+    vertical-align: middle;
+}
+
+.alttexter-app .alttexter-connection-card form .button {
+    margin: 0;
+}
+
+/* ── Plan highlight card ─────────────────────────────────────────────────── */
+.alttexter-app .alttexter-plan-card {
+    /* Opaque tint: mixing the translucent dark accent-soft let the light WP
+       page show through (grey #6a7472 behind light text). */
+    background: color-mix(in srgb, var(--altx-accent) 8%, var(--altx-surface));
+    border-color: color-mix(in srgb, var(--altx-accent) 25%, var(--altx-border));
+    border-left: 3px solid var(--altx-accent);
+}
+
+.alttexter-app .alttexter-plan-card p {
+    margin: 0;
+    color: var(--altx-fg);
+    font-size: 13.5px;
+}
+
+/* ── Settings form ───────────────────────────────────────────────────────── */
+.alttexter-app .alttexter-settings-form {
+    margin-top: 0.35rem;
+}
+
+.alttexter-app .alttexter-settings-form > h2 {
+    margin: 1.6rem 0 0;
+    padding: 1rem 1.5rem 0.4rem;
+    background: var(--altx-surface);
+    border: 1px solid var(--altx-border-soft);
+    border-bottom: none;
+    border-radius: var(--altx-radius) var(--altx-radius) 0 0;
+    box-shadow: var(--altx-shadow-sm);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--altx-fg);
+    letter-spacing: -0.01em;
+}
+
+.alttexter-app .alttexter-settings-form > h2:first-of-type {
+    margin-top: 0;
+}
+
+.alttexter-app .alttexter-settings-form > h2 + p {
+    margin: 0;
+    padding: 0 1.5rem 0.65rem;
+    background: var(--altx-surface);
+    border-right: 1px solid var(--altx-border-soft);
+    border-left: 1px solid var(--altx-border-soft);
+    color: var(--altx-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.alttexter-app .alttexter-settings-form > h2 + p + table.form-table,
+.alttexter-app .alttexter-settings-form > h2 + table.form-table {
+    margin: 0 0 0.25rem;
+    background: var(--altx-surface);
+    border: 1px solid var(--altx-border-soft);
+    border-top: none;
+    border-radius: 0 0 var(--altx-radius) var(--altx-radius);
+    box-shadow: var(--altx-shadow-sm);
+}
+
+.alttexter-app .alttexter-settings-form > h2 + p + table.form-table th,
+.alttexter-app .alttexter-settings-form > h2 + p + table.form-table td,
+.alttexter-app .alttexter-settings-form > h2 + table.form-table th,
+.alttexter-app .alttexter-settings-form > h2 + table.form-table td {
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+}
+
+.alttexter-app .alttexter-settings-form table.form-table th {
+    width: 11.5rem;
+    padding-left: 1.5rem;
+    vertical-align: top;
+    font-weight: 600;
+    color: var(--altx-fg);
+    font-size: 13.5px;
+}
+
+.alttexter-app .alttexter-settings-form table.form-table td {
+    padding-right: 1.5rem;
+    color: var(--altx-fg);
+}
+
+.alttexter-app .alttexter-settings-form table.form-table td :is(label, legend, p:not(.description)) {
+    color: var(--altx-fg);
+}
+
+.alttexter-app .alttexter-settings-form table.form-table td .description {
+    margin-top: 0.4rem;
+    font-size: 12.5px;
+    color: var(--altx-muted);
+}
+
+.alttexter-app .alttexter-settings-form .submit {
+    margin-top: 0.75rem;
+    padding: 0;
+}
+
+/* ── Recent log table ────────────────────────────────────────────────────── */
+.alttexter-app .alttexter-recent-card table.widefat {
+    margin: 0.5rem 0 0;
+    border: 1px solid var(--altx-border-soft);
+    border-radius: var(--altx-radius-sm);
+    box-shadow: none;
+}
+
+/* ── Primary button — gradient + glow ───────────────────────────────────── */
+.alttexter-app .button-primary,
+.alttexter-app .button-primary:visited {
+    background: linear-gradient(135deg, #12b886 0%, var(--altx-accent) 50%, #074f3d 100%) !important;
+    background-size: 200% 200% !important;
+    background-position: 60% 50% !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.15) inset,
+        0 -1px 0 rgba(0, 0, 0, 0.1) inset,
+        0 2px 8px rgba(10, 102, 80, 0.3),
+        0 1px 2px rgba(10, 102, 80, 0.15) !important;
+    transition:
+        background-position 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.alttexter-app .button-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.2) 50%,
+        transparent 65%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.alttexter-app .button-primary:hover::after {
+    transform: translateX(100%);
+}
+
+.alttexter-app .button-primary:hover,
+.alttexter-app .button-primary:focus {
+    background-position: 0% 50% !important;
+    color: #fff !important;
+    transform: translateY(-1px);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.18) inset,
+        0 -1px 0 rgba(0, 0, 0, 0.12) inset,
+        0 4px 16px rgba(10, 102, 80, 0.4),
+        0 2px 6px rgba(10, 102, 80, 0.25) !important;
+}
+
+.alttexter-app .button-primary:active {
+    transform: translateY(0) scale(0.98) !important;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.1) inset,
+        0 2px 8px rgba(10, 102, 80, 0.3) !important;
+}
+
+.alttexter-app .button-primary:focus {
+    box-shadow:
+        0 0 0 2px #fff,
+        0 0 0 4px var(--altx-accent),
+        0 4px 16px rgba(10, 102, 80, 0.3) !important;
+}
+
+/* ── Secondary / ghost buttons ───────────────────────────────────────────── */
+.alttexter-app .button-secondary,
+.alttexter-app .button {
+    border-radius: 999px !important;
+    font-weight: 500 !important;
+    transition:
+        background 0.15s,
+        border-color 0.15s,
+        box-shadow 0.15s,
+        transform 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.alttexter-app .button-secondary:hover,
+.alttexter-app .button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(13, 31, 24, 0.1) !important;
+}
+
+/* ── Bulk progress bars ──────────────────────────────────────────────────── */
+.alttexter-bulk-progress {
+    max-width: 32rem;
+    height: 0.55rem;
+    margin: 1rem 0;
+    background: #e4ede8;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.alttexter-bulk-progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--altx-accent-mid, #1a9470), var(--altx-accent, #0a6650));
+    border-radius: 999px;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.alttexter-app .alttexter-bulk-progress,
+.alttexter-app .alttexter-bulk-progress.alttexter-review-progress {
+    max-width: 100%;
+    height: 0.5rem;
+    background: #e4ede8;
+    border-radius: 999px;
+}
+
+.alttexter-app .alttexter-bulk-progress-bar {
+    background: linear-gradient(90deg, var(--altx-accent-mid), var(--altx-accent));
+    border-radius: 999px;
+}
+
+/* ── Bulk log ────────────────────────────────────────────────────────────── */
+.alttexter-bulk-log {
+    max-width: 40rem;
+    max-height: 16rem;
+    overflow: auto;
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+    font-size: 13px;
+}
+
+.alttexter-bulk-log .is-error   { color: #b91c1c; }
+.alttexter-bulk-log .is-success { color: #047857; }
+
+/* ── Status text ─────────────────────────────────────────────────────────── */
+.alttexter-generate-wrap {
+    margin: 6px 0 0;
+}
+
+.alttexter-status {
+    margin: 6px 0 0;
+    white-space: normal;
+    font-size: 13px;
+}
+
+.alttexter-status.is-error   { color: #b91c1c; }
+.alttexter-status.is-success { color: #047857; }
+.alttexter-status.is-busy    { color: #50575e; }
+
+/* Inside (possibly dark) cards use tokens; elsewhere the light-page colours
+   above apply (media modal, attachment screen, page-level bulk status). */
+.alttexter-app .alttexter-card .alttexter-status.is-error,
+.alttexter-app .alttexter-card .alttexter-bulk-log .is-error   { color: var(--aix-danger); }
+.alttexter-app .alttexter-card .alttexter-status.is-success,
+.alttexter-app .alttexter-card .alttexter-bulk-log .is-success { color: var(--aix-success); }
+.alttexter-app .alttexter-card .alttexter-status.is-busy       { color: var(--altx-muted); }
+
+/* ── Media modal / sidebar layout ───────────────────────────────────────── */
+.media-modal .setting .alttexter-generate-wrap,
+.media-sidebar .setting .alttexter-generate-wrap {
+    clear: both;
+    width: 65%;
+    margin-inline-start: 35%;
+    box-sizing: border-box;
+}
+
+.media-modal .alttexter-generate-wrap .button,
+.media-sidebar .alttexter-generate-wrap .button {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    white-space: nowrap;
+}
+
+.compat-item .alttexter-generate-wrap .button {
+    width: auto;
+}
+
+/* ── Row-action link in Media Library list ───────────────────────────────── */
+.row-actions .alttexter-generate-row {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #2271b1;
+    cursor: pointer;
+    font: inherit;
+    line-height: inherit;
+    text-decoration: none;
+    vertical-align: baseline;
+    transition: color 0.12s;
+}
+
+.row-actions .alttexter-generate-row:hover,
+.row-actions .alttexter-generate-row:focus {
+    color: #135e96;
+}
+
+.row-actions .alttexter-generate-row:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+.alttexter-row-status {
+    display: inline;
+    margin-left: 6px;
+}
+
+/* ── Busy state ──────────────────────────────────────────────────────────── */
+.alttexter-generate-alt.is-busy,
+.alttexter-edit-generate.is-busy,
+.alttexter-generate-row.is-busy {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* ── Settings textarea ───────────────────────────────────────────────────── */
+.alttexter-settings textarea.large-text {
+    width: 100%;
+    max-width: 40rem;
+    min-height: 7rem;
+    border-radius: var(--altx-radius-sm, 0.5rem);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.alttexter-settings textarea.large-text:focus {
+    border-color: var(--altx-accent-mid);
+    box-shadow: 0 0 0 2px var(--altx-accent-glow);
+    outline: none;
+}
+
+/* ── Review page layout ──────────────────────────────────────────────────── */
+.alttexter-review-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.alttexter-review-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.alttexter-review-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 22rem);
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 1rem;
+}
+
+.alttexter-review-table .column-thumb   { width: 72px; }
+.alttexter-review-table .column-actions { width: 11rem; }
+
+.alttexter-review-thumb {
+    max-width: 60px;
+    height: auto;
+    border-radius: var(--altx-radius-sm, 0.5rem);
+}
+
+.alttexter-suggestion-field {
+    width: 100%;
+    min-width: 12rem;
+}
+
+.alttexter-review-recent-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.alttexter-review-recent-list figure { margin: 0; }
+
+.alttexter-recent-thumb {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--altx-radius-sm, 0.5rem);
+    transition: opacity 0.15s;
+}
+
+.alttexter-recent-thumb:hover { opacity: 0.85; }
+
+.alttexter-review-recent-list figcaption {
+    margin-top: 0.4rem;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--altx-muted);
+}
+
+.alttexter-review-progress {
+    max-width: 100%;
+    margin-top: 1rem;
+}
+
+@media (max-width: 960px) {
+    .alttexter-review-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .alttexter-review-recent-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ── App-scoped review / audit overrides ────────────────────────────────── */
+.alttexter-app .alttexter-review-header {
+    margin-bottom: 0;
+}
+
+.alttexter-app .alttexter-review-header h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+.alttexter-app .alttexter-review-toolbar .alttexter-review-intro {
+    margin: 0.75rem 0 0;
+}
+
+.alttexter-app .alttexter-review-layout--balanced {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 22rem);
+    align-items: stretch;
+}
+
+.alttexter-app .alttexter-review-layout--balanced .alttexter-review-main-card {
+    min-height: 8rem;
+}
+
+.alttexter-app .alttexter-review-aside-card .alttexter-card__title {
+    font-size: 0.9rem;
+}
+
+.alttexter-app .alttexter-review-aside-card .alttexter-review-recent-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.alttexter-app .alttexter-review-aside-card .alttexter-review-recent-list figcaption {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 0.5rem;
+}
+
+.alttexter-app .alttexter-card .tablenav,
+.alttexter-app .alttexter-card .tablenav .displaying-num {
+    color: var(--altx-muted);
+}
+
+.alttexter-app .alttexter-review-main-card .tablenav {
+    margin: 0 0 0.5rem;
+}
+
+.alttexter-app .alttexter-review-main-card .alttexter-review-table {
+    border: 1px solid var(--altx-border-soft);
+    border-radius: var(--altx-radius-sm);
+}
+
+/* ── Stat chips ──────────────────────────────────────────────────────────── */
+.alttexter-app .alttexter-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background: var(--altx-bg);
+    border: 1px solid var(--altx-border-soft);
+    border-radius: 0.6rem;
+    font-size: 13px;
+}
+
+.alttexter-app .alttexter-stat__value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--altx-fg);
+    letter-spacing: -0.02em;
+}
+
+.alttexter-app .alttexter-stat__label {
+    color: var(--altx-muted);
+}
+
+/* ── Health score ring ───────────────────────────────────────────────────── */
+.alttexter-app .alttexter-health-score {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+}
+
+.alttexter-app .alttexter-score-ring {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--altx-accent) calc(var(--altx-score, 0) * 1%),
+        #e4ede8 calc(var(--altx-score, 0) * 1%)
+    );
+    box-shadow: 0 0 0 2px rgba(10, 102, 80, 0.12);
+}
+
+.alttexter-app .alttexter-score-ring::before {
+    content: "";
+    grid-area: 1 / 1;
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 50%;
+    background: var(--altx-surface);
+}
+
+.alttexter-app .alttexter-score-value {
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 1;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--altx-fg);
+    line-height: 1;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.alttexter-app .alttexter-score-unit {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--altx-muted);
+}
+
+.alttexter-app .alttexter-score-detail {
+    flex: 1;
+    min-width: 12rem;
+    margin: 0;
+    color: var(--altx-muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.alttexter-app .alttexter-health-score.alttexter-card {
+    margin-bottom: 1.25rem;
+}
+
+#alttexter_health .alttexter-health-score {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+#alttexter_health .alttexter-score-ring {
+    width: 4.25rem;
+    height: 4.25rem;
+}
+
+#alttexter_health .alttexter-score-ring::before {
+    width: 3.25rem;
+    height: 3.25rem;
+}
+
+.alttexter-app .alttexter-score-detail-text {
+    display: block;
+    font-size: 15px;
+    color: var(--altx-fg);
+    font-weight: 500;
+}
+
+/* ── Empty state ─────────────────────────────────────────────────────────── */
+.alttexter-app .alttexter-empty-state {
+    padding: 2rem 0.75rem 1.25rem;
+    text-align: center;
+}
+
+.alttexter-app .alttexter-empty-state__title {
+    margin: 0 0 0.35rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--altx-fg);
+}
+
+.alttexter-app .alttexter-empty-state .description {
+    margin: 0;
+    max-width: 28rem;
+    margin-inline: auto;
+    color: var(--altx-muted);
+}
+
+/* ── Audit table card ────────────────────────────────────────────────────── */
+.alttexter-app .alttexter-audit-table-card h2 {
+    margin: 0 0 0.75rem;
+    padding: 0;
+    font-size: 1rem;
+}
+
+.alttexter-app .alttexter-audit-table-card table.widefat {
+    border: 1px solid var(--altx-border-soft);
+    border-radius: var(--altx-radius-sm);
+}
+
+.alttexter-app .alttexter-audit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alttexter-app .alttexter-audit-actions .alttexter-status {
+    flex: 1 1 100%;
+    margin: 0.35rem 0 0;
+}
+
+/* ── Upgrade notice card ─────────────────────────────────────────────────── */
+.alttexter-app .alttexter-upgrade-card.notice-warning {
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.25rem;
+    background: color-mix(in srgb, var(--aix-warn) 12%, var(--altx-surface));
+    border: 1px solid var(--altx-warn-border);
+    border-left: 3px solid #f59e0b;
+    border-radius: var(--altx-radius);
+    box-shadow: none;
+}
+
+.alttexter-app .alttexter-upgrade-card p {
+    margin: 0;
+    color: var(--altx-fg);
+    font-size: 13.5px;
+}

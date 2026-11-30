@@ -1,0 +1,619 @@
+/* AUTO-GENERATED from design-system/wp-components.css — do not edit. Run: node scripts/sync-design-tokens.mjs */
+/**
+ * aixplugins shared WP-admin component classes.
+ * Scoped under .aix-admin so core WordPress chrome is untouched.
+ *
+ * Usage: wrap plugin screens with class="wrap aix-admin …" and enqueue
+ * after aix-tokens.css.
+ */
+
+.aix-admin {
+  --aix-admin-font: var(--aix-font-sans);
+  color: var(--aix-fg);
+  font-family: var(--aix-admin-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.aix-admin *,
+.aix-admin *::before,
+.aix-admin *::after {
+  box-sizing: border-box;
+}
+
+.aix-admin :focus-visible {
+  outline: var(--aix-focus-outline);
+  outline-offset: 2px;
+  box-shadow: var(--aix-focus-ring);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.aix-admin .aix-btn,
+.aix-admin a.aix-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--aix-space-2);
+  min-height: 2.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--aix-radius-pill);
+  border: 1px solid transparent;
+  font-size: var(--aix-text-sm);
+  font-weight: var(--aix-weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--aix-duration) var(--aix-ease-smooth),
+    color var(--aix-duration) var(--aix-ease-smooth),
+    border-color var(--aix-duration) var(--aix-ease-smooth),
+    box-shadow var(--aix-duration) var(--aix-ease-smooth),
+    transform var(--aix-duration) var(--aix-ease-smooth);
+}
+
+.aix-admin .aix-btn:hover {
+  transform: translateY(-1px);
+}
+
+.aix-admin .aix-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.aix-admin .aix-btn--primary {
+  background: var(--aix-accent);
+  color: var(--aix-fg-on-accent);
+  box-shadow: var(--aix-shadow-xs), var(--aix-shadow-accent);
+}
+
+.aix-admin .aix-btn--primary:hover,
+.aix-admin .aix-btn--primary:focus {
+  background: var(--aix-accent-hover);
+  color: var(--aix-fg-on-accent);
+}
+
+.aix-admin .aix-btn--secondary,
+.aix-admin .aix-btn--ghost {
+  background: var(--aix-surface);
+  color: var(--aix-fg);
+  border-color: var(--aix-border-soft);
+  box-shadow: var(--aix-shadow-xs);
+}
+
+.aix-admin .aix-btn--secondary:hover,
+.aix-admin .aix-btn--ghost:hover {
+  border-color: var(--aix-border);
+  background: var(--aix-bg-subtle);
+  color: var(--aix-fg);
+}
+
+.aix-admin .aix-btn--danger {
+  background: var(--aix-danger);
+  color: var(--aix-fg-on-danger);
+}
+
+.aix-admin .aix-btn--sm {
+  min-height: 2rem;
+  padding: 0.35rem 0.85rem;
+  font-size: var(--aix-text-xs);
+}
+
+.aix-admin .aix-btn:disabled,
+.aix-admin .aix-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Map WP primary buttons inside scoped screens */
+.aix-admin .button-primary,
+.aix-admin .button.button-primary {
+  background: var(--aix-accent) !important;
+  border-color: var(--aix-accent) !important;
+  color: var(--aix-fg-on-accent) !important;
+  text-shadow: none !important;
+  box-shadow: var(--aix-shadow-xs) !important;
+  border-radius: var(--aix-radius-pill);
+  min-height: 2.4rem;
+  line-height: 2.2;
+  padding: 0 1.1rem;
+  font-weight: 600;
+}
+
+.aix-admin .button-primary:hover,
+.aix-admin .button-primary:focus {
+  background: var(--aix-accent-hover) !important;
+  border-color: var(--aix-accent-hover) !important;
+  color: var(--aix-fg-on-accent) !important;
+}
+
+.aix-admin .button:not(.button-primary) {
+  border-radius: var(--aix-radius-pill);
+  border-color: var(--aix-border);
+  background: var(--aix-surface);
+  color: var(--aix-fg);
+  box-shadow: var(--aix-shadow-xs);
+  min-height: 2.4rem;
+  line-height: 2.2;
+  padding: 0 1rem;
+}
+
+/* ── Inputs / forms ─────────────────────────────────────────────────────── */
+.aix-admin .aix-input,
+.aix-admin input[type="text"],
+.aix-admin input[type="email"],
+.aix-admin input[type="url"],
+.aix-admin input[type="number"],
+.aix-admin input[type="search"],
+.aix-admin input[type="password"],
+.aix-admin select,
+.aix-admin textarea {
+  width: 100%;
+  max-width: 28rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--aix-border-input);
+  border-radius: var(--aix-radius-sm);
+  background: var(--aix-surface);
+  color: var(--aix-fg);
+  font: inherit;
+  font-size: var(--aix-text-sm);
+  line-height: 1.4;
+  box-shadow: var(--aix-shadow-xs);
+  transition:
+    border-color var(--aix-duration) var(--aix-ease-smooth),
+    box-shadow var(--aix-duration) var(--aix-ease-smooth);
+}
+
+.aix-admin textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.aix-admin input::placeholder,
+.aix-admin textarea::placeholder {
+  color: var(--aix-placeholder);
+  opacity: 1;
+}
+
+.aix-admin input[type="checkbox"],
+.aix-admin input[type="radio"] {
+  border-color: var(--aix-border-input);
+  background-color: var(--aix-surface);
+}
+
+.aix-admin .aix-input:focus,
+.aix-admin input:focus,
+.aix-admin select:focus,
+.aix-admin textarea:focus {
+  border-color: var(--aix-accent-mid);
+  box-shadow: var(--aix-focus-ring);
+  outline: none;
+}
+
+.aix-admin .aix-label,
+.aix-admin .form-table th {
+  color: var(--aix-fg);
+  font-weight: var(--aix-weight-semibold);
+  font-size: var(--aix-text-sm);
+}
+
+.aix-admin .description,
+.aix-admin .aix-help {
+  color: var(--aix-muted);
+  font-size: var(--aix-text-xs);
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.aix-admin .aix-card {
+  margin: 0 0 var(--aix-space-5);
+  padding: var(--aix-space-5) var(--aix-space-6);
+  background: var(--aix-surface);
+  border: 1px solid var(--aix-border-soft);
+  border-radius: var(--aix-radius);
+  box-shadow: var(--aix-shadow-sm);
+  transition:
+    box-shadow var(--aix-duration) var(--aix-ease-smooth),
+    transform var(--aix-duration) var(--aix-ease-smooth),
+    border-color var(--aix-duration) var(--aix-ease-smooth);
+}
+
+.aix-admin .aix-card:hover {
+  box-shadow: var(--aix-shadow);
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--aix-accent) 22%, var(--aix-border-soft));
+}
+
+.aix-admin .aix-card__title {
+  margin: 0 0 var(--aix-space-3);
+  font-size: var(--aix-text-md);
+  font-weight: var(--aix-weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--aix-fg);
+}
+
+.aix-admin .aix-card__body {
+  color: var(--aix-muted);
+  font-size: var(--aix-text-sm);
+  line-height: var(--aix-leading-relaxed);
+}
+
+/* ── Badges / pills ─────────────────────────────────────────────────────── */
+.aix-admin .aix-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.5rem;
+  border-radius: var(--aix-radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+}
+
+.aix-admin .aix-badge::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.aix-admin .aix-badge--success {
+  color: var(--aix-accent);
+  background: var(--aix-accent-soft);
+  border-color: var(--aix-accent-border);
+}
+
+.aix-admin .aix-badge--warn {
+  color: var(--aix-warn);
+  background: var(--aix-warn-soft);
+  border-color: var(--aix-warn-border);
+}
+
+.aix-admin .aix-badge--neutral {
+  color: var(--aix-muted);
+  background: var(--aix-bg-subtle);
+  border-color: var(--aix-border-soft);
+}
+
+.aix-admin .aix-badge--danger {
+  color: var(--aix-danger);
+  background: var(--aix-danger-soft);
+  border-color: color-mix(in srgb, var(--aix-danger) 25%, transparent);
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────── */
+.aix-admin .aix-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--aix-border-soft);
+  border-radius: var(--aix-radius);
+  background: var(--aix-surface);
+  box-shadow: var(--aix-shadow-sm);
+}
+
+.aix-admin .aix-table,
+.aix-admin table.aix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--aix-text-sm);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.aix-admin .aix-table th,
+.aix-admin .aix-table td {
+  padding: 0.85rem 1.1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--aix-border-soft);
+  vertical-align: middle;
+}
+
+.aix-admin .aix-table th {
+  font-size: var(--aix-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--aix-tracking-wide);
+  text-transform: uppercase;
+  color: var(--aix-muted);
+  background: var(--aix-bg-subtle);
+}
+
+.aix-admin .aix-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.aix-admin .aix-table tbody tr {
+  transition: background var(--aix-duration-fast) var(--aix-ease-smooth);
+}
+
+.aix-admin .aix-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--aix-accent-soft) 45%, transparent);
+}
+
+/* ── Notices / modals ───────────────────────────────────────────────────── */
+.aix-admin .aix-notice {
+  display: flex;
+  gap: var(--aix-space-3);
+  align-items: flex-start;
+  margin: 0 0 var(--aix-space-4);
+  padding: var(--aix-space-4) var(--aix-space-5);
+  border-radius: var(--aix-radius);
+  border: 1px solid var(--aix-border-soft);
+  background: var(--aix-surface);
+  box-shadow: var(--aix-shadow-xs);
+  font-size: var(--aix-text-sm);
+  line-height: var(--aix-leading-normal);
+}
+
+.aix-admin .aix-notice--success {
+  background: var(--aix-accent-soft);
+  border-color: var(--aix-accent-border);
+  color: var(--aix-accent);
+}
+
+.aix-admin .aix-notice--warn {
+  background: var(--aix-warn-soft);
+  border-color: var(--aix-warn-border);
+  color: var(--aix-warn);
+}
+
+.aix-admin .aix-notice--error {
+  background: var(--aix-danger-soft);
+  border-color: color-mix(in srgb, var(--aix-danger) 30%, transparent);
+  color: var(--aix-danger);
+}
+
+.aix-admin .aix-notice--info {
+  background: var(--aix-info-soft);
+  border-color: color-mix(in srgb, var(--aix-info) 25%, transparent);
+  color: var(--aix-info);
+}
+
+.aix-admin .aix-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100100;
+  background: var(--aix-overlay);
+  backdrop-filter: blur(6px);
+}
+
+.aix-admin .aix-modal,
+.aix-modal.aix-admin-modal {
+  position: fixed;
+  z-index: 100101;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(32rem, calc(100vw - 2rem));
+  padding: var(--aix-space-6);
+  border-radius: var(--aix-radius-lg);
+  background: var(--aix-surface);
+  border: 1px solid var(--aix-border-soft);
+  box-shadow: var(--aix-shadow-xl);
+}
+
+.aix-admin .aix-modal__title {
+  margin: 0 0 var(--aix-space-3);
+  font-size: var(--aix-text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.aix-admin .aix-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--aix-space-3);
+  margin-top: var(--aix-space-5);
+  justify-content: flex-end;
+}
+
+/* ── Pricing card (settings upsell) ─────────────────────────────────────── */
+.aix-admin .aix-plan {
+  position: relative;
+  padding: var(--aix-space-5);
+  border-radius: var(--aix-radius);
+  background: var(--aix-surface);
+  border: 1px solid var(--aix-border-soft);
+  box-shadow: var(--aix-shadow-sm);
+}
+
+.aix-admin .aix-plan--featured {
+  border-color: var(--aix-accent-border);
+  box-shadow: var(--aix-shadow), 0 0 0 1px var(--aix-accent-border);
+}
+
+.aix-admin .aix-plan__price {
+  font-size: var(--aix-text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--aix-fg);
+}
+
+.aix-admin .aix-plan__quota {
+  color: var(--aix-accent);
+  font-weight: 700;
+}
+
+/* ── Feature / hero snippets ────────────────────────────────────────────── */
+.aix-admin .aix-hero {
+  padding: var(--aix-space-6);
+  margin-bottom: var(--aix-space-5);
+  border-radius: var(--aix-radius-lg);
+  background:
+    var(--aix-gradient-mesh),
+    var(--aix-bg-subtle);
+  border: 1px solid var(--aix-border-soft);
+}
+
+.aix-admin .aix-hero__title {
+  margin: 0 0 var(--aix-space-2);
+  font-size: var(--aix-text-2xl);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--aix-fg);
+}
+
+.aix-admin .aix-hero__lead {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--aix-muted);
+  font-size: var(--aix-text-sm);
+  line-height: var(--aix-leading-relaxed);
+}
+
+.aix-admin .aix-feature-grid {
+  display: grid;
+  gap: var(--aix-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.aix-admin .aix-feature {
+  padding: var(--aix-space-4);
+  border-radius: var(--aix-radius);
+  background: var(--aix-surface);
+  border: 1px solid var(--aix-border-soft);
+  box-shadow: var(--aix-shadow-xs);
+}
+
+.aix-admin .aix-feature strong {
+  display: block;
+  margin-bottom: var(--aix-space-1);
+  color: var(--aix-fg);
+}
+
+.aix-admin .aix-feature span {
+  color: var(--aix-muted);
+  font-size: var(--aix-text-xs);
+  line-height: 1.5;
+}
+
+.aix-admin .aix-badge,
+.aix-admin .aix-notice,
+.aix-admin .aix-plan,
+.aix-admin .aix-feature {
+  transition:
+    transform var(--aix-duration) var(--aix-ease-smooth),
+    box-shadow var(--aix-duration) var(--aix-ease-smooth),
+    border-color var(--aix-duration) var(--aix-ease-smooth),
+    background var(--aix-duration) var(--aix-ease-smooth);
+}
+
+.aix-admin .aix-plan:hover,
+.aix-admin .aix-feature:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--aix-shadow);
+}
+
+.aix-admin .aix-input,
+.aix-admin input[type="text"],
+.aix-admin input[type="email"],
+.aix-admin select,
+.aix-admin textarea {
+  transition:
+    border-color var(--aix-duration) var(--aix-ease-smooth),
+    box-shadow var(--aix-duration) var(--aix-ease-smooth);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aix-admin .aix-btn,
+  .aix-admin .aix-card,
+  .aix-admin .aix-badge,
+  .aix-admin .aix-notice,
+  .aix-admin .aix-plan,
+  .aix-admin .aix-feature,
+  .aix-admin .aix-table tbody tr {
+    transition: none;
+  }
+
+  .aix-admin .aix-btn:hover,
+  .aix-admin .aix-card:hover,
+  .aix-admin .aix-plan:hover,
+  .aix-admin .aix-feature:hover {
+    transform: none;
+  }
+}
+
+/* ── Readability: WordPress core markup inside themed screens ───────────────
+ * Plugin cards switch to dark tokens with the OS colour scheme, but the WP
+ * admin page around them stays light (#f0f0f0). Core rules (`.wrap h1`,
+ * `.widefat`, `.description`, Freemius notices) assume a light page, so give
+ * them explicit token colours wherever they land on a plugin surface, and
+ * keep page-level text on the always-light --aix-wp-page-* tokens.
+ */
+.aix-admin > h1,
+.aix-admin > h2,
+.aix-admin > .wp-heading-inline {
+  color: var(--aix-wp-page-fg);
+}
+
+.aix-admin > p,
+.aix-admin > .description {
+  color: var(--aix-wp-page-muted);
+}
+
+.aix-admin .aix-card,
+.aix-admin .aix-surface {
+  color: var(--aix-fg);
+}
+
+.aix-admin .aix-card :is(h1, h2, h3, h4, h5, h6, legend, label, th),
+.aix-admin .aix-surface :is(h1, h2, h3, h4, h5, h6, legend, label, th) {
+  color: var(--aix-fg);
+}
+
+/* WP list tables placed on a plugin surface */
+.aix-admin :is(.aix-card, .aix-surface) .widefat {
+  background: var(--aix-surface);
+  border-color: var(--aix-border-soft);
+  color: var(--aix-fg);
+}
+
+.aix-admin :is(.aix-card, .aix-surface) .widefat :is(thead, tfoot) :is(th, td) {
+  border-color: var(--aix-border-soft);
+  color: var(--aix-fg);
+}
+
+.aix-admin :is(.aix-card, .aix-surface) .widefat :is(td, th),
+.aix-admin :is(.aix-card, .aix-surface) .widefat :is(td, th) :is(p, strong, a:not(.button)) {
+  color: var(--aix-fg);
+}
+
+.aix-admin :is(.aix-card, .aix-surface) .widefat a:not(.button) {
+  color: var(--aix-accent);
+}
+
+.aix-admin :is(.aix-card, .aix-surface) .widefat .description,
+.aix-admin :is(.aix-card, .aix-surface) .widefat .row-title + .description {
+  color: var(--aix-muted);
+}
+
+.aix-admin :is(.aix-card, .aix-surface) .striped > tbody > :nth-child(odd),
+.aix-admin :is(.aix-card, .aix-surface) .alternate {
+  background: var(--aix-surface-raised);
+}
+
+.aix-admin :is(.aix-card, .aix-surface) .striped > tbody > :nth-child(even) {
+  background: var(--aix-surface);
+}
+
+/* Freemius SDK notices for our products: the SDK's own colours fail AA in
+ * both schemes (white on #a8a8a8 = 2.37:1, "Dismiss" #aaa on #eff9f1 =
+ * 2.15:1). Scoped to our slugs so other vendors' notices are untouched; not
+ * under .aix-admin because the SDK prints them on media/edit screens too. */
+.fs-notice:is(.fs-slug-alttexter, .fs-slug-clientcrafter) label.fs-plugin-title,
+.fs-notice:is(.fs-slug-alttexter, .fs-slug-clientcrafter) .fs-plugin-title {
+  background: #50575e !important; /* #fff on #50575e = 7.33:1 */
+  color: #ffffff !important;
+}
+
+.fs-notice:is(.fs-slug-alttexter, .fs-slug-clientcrafter) .fs-close,
+.fs-notice:is(.fs-slug-alttexter, .fs-slug-clientcrafter) .fs-close * {
+  color: #50575e !important; /* 6.80:1 on Freemius #eff9f1 */
+}
+
+/* Notices keep their own light background wherever WP relocates them
+ * (after the first h1, which can sit inside a dark card). */
+.aix-admin :where(.notice, .fs-notice) {
+  color: #1d2327; /* low specificity: SDK/core notice colours still win */
+}
