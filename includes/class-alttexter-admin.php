@@ -73,7 +73,105 @@ class AltTexter_Admin {
             'alttexter'
         );
 
+        register_setting(
+            'alttexter_settings',
+            AltTexter_Settings::AUTO_ON_UPLOAD,
+            array(
+                'type'              => 'string',
+                'sanitize_callback' => array( $this, 'sanitize_auto_on_upload' ),
+                'default'           => '0',
+                'capability'        => 'manage_options',
+                'show_in_rest'      => false,
+                'autoload'          => false,
+            )
+        );
+        add_settings_field(
+            'alttexter_auto_on_upload',
+            __( 'Auto-generate', 'alttexter' ),
+            array( $this, 'render_auto_on_upload_field' ),
+            'alttexter',
+            'alttexter_main',
+            array( 'label_for' => 'alttexter_auto_on_upload' )
+        );
+
+        register_setting(
+            'alttexter_settings',
+            AltTexter_Settings::USE_FOCUS_KEYPHRASE,
+            array(
+                'type'              => 'string',
+                'sanitize_callback' => array( $this, 'sanitize_focus_keyphrase_checkbox' ),
+                'default'           => '1',
+                'capability'        => 'manage_options',
+                'show_in_rest'      => false,
+                'autoload'          => false,
+            )
+        );
+        add_settings_field(
+            AltTexter_Settings::USE_FOCUS_KEYPHRASE,
+            __( 'SEO focus keyphrase', 'alttexter' ),
+            array( $this, 'render_focus_keyphrase_field' ),
+            'alttexter',
+            'alttexter_main',
+            array( 'label_for' => AltTexter_Settings::USE_FOCUS_KEYPHRASE )
+        );
+
         do_action( 'alttexter_register_settings', $this );
+    }
+
+    /**
+     * @param mixed $value Submitted checkbox value.
+     * @return string
+     */
+    public function sanitize_auto_on_upload( $value ) {
+        return AltTexter_Settings::is_truthy( $value ) ? '1' : '0';
+    }
+
+    /**
+     * Auto-generate on upload checkbox (free and paid).
+     */
+    public function render_auto_on_upload_field() {
+        $enabled = AltTexter_Settings::is_truthy( get_option( AltTexter_Settings::AUTO_ON_UPLOAD, '0' ) );
+        echo '<label for="alttexter_auto_on_upload">';
+        printf(
+            '<input type="checkbox" name="alttexter_auto_on_upload" id="alttexter_auto_on_upload" value="1" %s /> ',
+            checked( $enabled, true, false )
+        );
+        esc_html_e( 'Generate alt text when an image is uploaded', 'alttexter' );
+        echo '</label>';
+        echo '<p class="description">';
+        esc_html_e( 'Runs after the upload finishes when the new image does not already have alt text. Uses your monthly credit allowance.', 'alttexter' );
+        echo '</p>';
+    }
+
+    /**
+     * Checkbox: include the post/product SEO focus keyphrase in generation requests.
+     */
+    public function render_focus_keyphrase_field() {
+        $raw     = AltTexter_Settings::get_local( AltTexter_Settings::USE_FOCUS_KEYPHRASE, '1' );
+        $enabled = ( false === $raw || null === $raw || '' === $raw )
+            ? true
+            : AltTexter_Settings::is_truthy( $raw );
+        echo '<label for="' . esc_attr( AltTexter_Settings::USE_FOCUS_KEYPHRASE ) . '">';
+        printf(
+            '<input type="checkbox" name="%1$s" id="%1$s" value="1" %2$s /> ',
+            esc_attr( AltTexter_Settings::USE_FOCUS_KEYPHRASE ),
+            checked( $enabled, true, false )
+        );
+        esc_html_e( 'Pass the post or product focus keyphrase from Yoast SEO, Rank Math, All in One SEO, or SEOPress when available', 'alttexter' );
+        echo '</label>';
+        echo '<p class="description">';
+        esc_html_e( 'The API may work the keyphrase in naturally when it fits the image. Accessibility and an accurate description always come first. Turn this off to ignore SEO keyphrases.', 'alttexter' );
+        echo '</p>';
+    }
+
+    /**
+     * Unchecked boxes are omitted from the settings POST.
+     *
+     * @param mixed $value Submitted value.
+     * @return string "1" or "0".
+     */
+    public function sanitize_focus_keyphrase_checkbox( $value ) {
+        return AltTexter_Settings::is_truthy( $value ) ? '1' : '0';
     }
 
     /**
@@ -84,9 +182,12 @@ class AltTexter_Admin {
             return;
         }
 
+        $connected = AltTexter_Cloud::is_connected();
+
         echo '<div class="wrap aix-admin alttexter-app alttexter-settings aix-product--alttexter">';
         echo '<h1>' . esc_html( get_admin_page_title() ) . '</h1>';
-        echo '<p class="alttexter-app__lead">' . esc_html__( 'Connect to the hosted API and review recent activity. Generate one image at a time from the Media Library.', 'alttexter' ) . '</p>';
+        echo '<p class="alttexter-app__lead">' . esc_html__( 'Connect to the hosted API, review recent activity, and manage auto-generate. Use Media → AltTexter Bulk and AltTexter Audit for library-wide work within your monthly allowance.', 'alttexter' ) . '</p>';
+        $this->render_onboarding( $connected );
         $this->render_plan_notice();
         $this->render_connection_panel();
 
@@ -101,6 +202,64 @@ class AltTexter_Admin {
         }
 
         $this->render_recent_logs();
+        echo '</div>';
+    }
+
+    /**
+     * First-run 3-step onboarding (Connect → try one image → auto-generate / bulk).
+     *
+     * @param bool $connected Whether a site token is stored.
+     */
+    private function render_onboarding( $connected ) {
+        $step = $connected ? 2 : 1;
+        $mods = $connected ? ' alttexter-onboarding--complete' : '';
+
+        echo '<div class="alttexter-card alttexter-onboarding' . esc_attr( $mods ) . '" aria-label="' . esc_attr__( 'Getting started with AltTexter', 'alttexter' ) . '">';
+        echo '<h2 class="alttexter-card__title">' . esc_html__( 'Getting started', 'alttexter' ) . '</h2>';
+
+        if ( $connected ) {
+            echo '<p class="alttexter-onboarding__success">' . esc_html__( 'Connected. Next, generate alt text for one image in the Media Library, then turn on auto-generate on upload or use Bulk / Audit.', 'alttexter' ) . '</p>';
+        } else {
+            echo '<p class="alttexter-onboarding__intro">' . esc_html__( 'Three steps to your first alt text. Freemius opt-in is optional and is not required to connect.', 'alttexter' ) . '</p>';
+        }
+
+        echo '<ol class="alttexter-onboarding__steps">';
+        $steps = array(
+            1 => array(
+                'title' => __( 'Connect', 'alttexter' ),
+                'body'  => __( 'Click Connect AltTexter below. This registers the site with a site-key handshake — no Freemius opt-in required.', 'alttexter' ),
+            ),
+            2 => array(
+                'title' => __( 'Generate one image', 'alttexter' ),
+                'body'  => __( 'Open the Media Library, pick an image, and use Generate AI Alt Text.', 'alttexter' ),
+            ),
+            3 => array(
+                'title' => __( 'Auto-generate and bulk', 'alttexter' ),
+                'body'  => __( 'Enable auto-generate on upload here, or use Media → AltTexter Bulk and Audit for library-wide work.', 'alttexter' ),
+            ),
+        );
+        foreach ( $steps as $num => $item ) {
+            $state = 'is-upcoming';
+            if ( (int) $num < $step ) {
+                $state = 'is-done';
+            } elseif ( (int) $num === $step ) {
+                $state = 'is-current';
+            }
+            if ( $connected && 1 === (int) $num ) {
+                $state = 'is-done';
+            }
+            if ( $connected && 2 === (int) $num ) {
+                $state = 'is-current';
+            }
+            printf(
+                '<li class="alttexter-onboarding__step %1$s"><span class="alttexter-onboarding__num" aria-hidden="true">%2$d</span><span class="alttexter-onboarding__copy"><strong>%3$s</strong> %4$s</span></li>',
+                esc_attr( $state ),
+                (int) $num,
+                esc_html( $item['title'] ),
+                esc_html( $item['body'] )
+            );
+        }
+        echo '</ol>';
         echo '</div>';
     }
 
@@ -120,7 +279,7 @@ class AltTexter_Admin {
      */
     public function render_section_intro() {
         echo '<p>';
-        esc_html_e( 'Writes a short accessibility description onto images in the Media Library. The image and prompt are sent to the AltTexter API, which generates the description. Generate one image at a time from the attachment sidebar.', 'alttexter' );
+        esc_html_e( 'Writes a short accessibility description onto images in the Media Library. The image and prompt are sent to the AltTexter API, which generates the description. Free sites include auto-generate on upload, bulk review, and a coverage audit within the monthly credit allowance.', 'alttexter' );
         echo '</p>';
     }
 
@@ -282,7 +441,9 @@ class AltTexter_Admin {
     /**
      * Freemius opt-in URL when the site skipped the opt-in, otherwise ''.
      *
-     * @return string
+     * Never returns a dead "#"/empty URL — callers must not render a silent no-op button.
+     *
+     * @return string Absolute or admin-relative URL, or ''.
      */
     public static function freemius_optin_url() {
         if ( ! function_exists( 'alttexter_fs' ) ) {
@@ -292,10 +453,17 @@ class AltTexter_Admin {
         if ( ! is_object( $fs ) || ! method_exists( $fs, 'is_registered' ) || $fs->is_registered() ) {
             return '';
         }
+        $url = '';
         if ( method_exists( $fs, 'is_anonymous' ) && $fs->is_anonymous() && method_exists( $fs, 'get_reconnect_url' ) ) {
-            return (string) $fs->get_reconnect_url();
+            $url = (string) $fs->get_reconnect_url();
+        } elseif ( method_exists( $fs, 'get_activation_url' ) ) {
+            $url = (string) $fs->get_activation_url();
         }
-        return method_exists( $fs, 'get_activation_url' ) ? (string) $fs->get_activation_url() : '';
+        $url = trim( $url );
+        if ( '' === $url || '#' === $url || 0 === stripos( $url, 'javascript:' ) ) {
+            return '';
+        }
+        return $url;
     }
 
     /**
@@ -387,7 +555,7 @@ class AltTexter_Admin {
         }
 
         echo '<div class="alttexter-card alttexter-plan-card"><p>';
-        esc_html_e( 'Need more monthly credits? Paid plans raise the AltTexter API allowance and include AltTexter Pro (auto-generate on upload, bulk generation, custom prompts, and agency tools).', 'alttexter' );
+        esc_html_e( 'Need more monthly credits? Paid plans raise the AltTexter API allowance and unlock custom prompts, auto-apply, Fix-all, white-label, and other agency tools.', 'alttexter' );
         echo ' <a href="' . esc_url( $upgrade_url ) . '">' . esc_html__( 'See plans', 'alttexter' ) . '</a>';
         echo '</p></div>';
     }
@@ -424,8 +592,8 @@ class AltTexter_Admin {
         }
         check_admin_referer( 'alttexter_connect' );
 
-        $payload = AltTexter_Cloud::freemius_connect_payload();
-        $result  = is_wp_error( $payload ) ? $payload : AltTexter_Cloud::connect( $payload );
+        $payload = AltTexter_Cloud::connect_payload();
+        $result  = AltTexter_Cloud::connect( $payload );
 
         if ( is_wp_error( $result ) ) {
             $this->flash_result( 'error', $result->get_error_message() );
@@ -492,12 +660,13 @@ class AltTexter_Admin {
         if ( ! AltTexter_Cloud::is_connected() ) {
             echo '<span class="alttexter-pill alttexter-pill--disconnected">' . esc_html__( 'Not connected', 'alttexter' ) . '</span>';
             echo '<p>' . esc_html( self::not_connected_message() ) . '</p>';
+            echo '<p>' . esc_html__( 'Connecting registers this site with the AltTexter API and stores a site token here. The Freemius opt-in is optional and is not required to connect or use the free monthly allowance.', 'alttexter' ) . '</p>';
+            // Primary action is always site-key (or Freemius) connect — never Freemius-gated.
+            $this->render_action_form( 'alttexter_connect', __( 'Connect AltTexter', 'alttexter' ), 'primary' );
             $optin_url = self::freemius_optin_url();
             if ( '' !== $optin_url ) {
-                echo '<p>' . esc_html__( 'The AltTexter API verifies sites through Freemius, and this site has not opted in. Opting in shares your name, email address, and basic site info with Freemius. Nothing is sent until you choose to.', 'alttexter' ) . '</p>';
-                echo '<p><a class="button button-primary" href="' . esc_url( $optin_url ) . '">' . esc_html__( 'Opt in and continue', 'alttexter' ) . '</a></p>';
-            } else {
-                $this->render_action_form( 'alttexter_connect', __( 'Connect AltTexter', 'alttexter' ), 'primary' );
+                echo '<p class="description">' . esc_html__( 'Optional: opt in to Freemius for licensing, account, and updates. Opting in shares your name, email address, and basic site info with Freemius.', 'alttexter' );
+                echo ' <a class="alttexter-optin-link" href="' . esc_url( $optin_url ) . '">' . esc_html__( 'Opt in to Freemius', 'alttexter' ) . '</a></p>';
             }
             echo '</div>';
             return;

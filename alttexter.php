@@ -3,7 +3,7 @@
  * Plugin Name: AltTexter
  * Plugin URI: https://aixplugins.com/alttexter
  * Description: Generates alt text for WordPress media with the hosted AltTexter API.
- * Version: 1.4.4
+ * Version: 1.5.1
  * Author: aixplugins
  * Author URI: https://aixplugins.com
  * Requires at least: 6.2
@@ -85,7 +85,7 @@ if ( function_exists( 'alttexter_fs' ) ) {
         do_action( 'alttexter_fs_loaded' );
     }
 
-    define( 'ALTTEXTER_VERSION', '1.4.4' );
+    define( 'ALTTEXTER_VERSION', '1.5.1' );
     define( 'ALTTEXTER_PLUGIN_FILE', __FILE__ );
     define( 'ALTTEXTER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'ALTTEXTER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

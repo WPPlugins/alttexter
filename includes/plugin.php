@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string
  */
 function alttexter_fs_connect_message() {
-    return esc_html__( 'AltTexter writes alt text with the hosted AltTexter API. The API verifies each site through Freemius, so connecting to it requires this opt-in, which shares your name, email address, and basic site info (site URL, WordPress and PHP versions) with Freemius. You can skip now: nothing is sent, the plugin stays installed, and you can opt in later from Settings → AltTexter when you want to generate alt text.', 'alttexter' );
+    return esc_html__( 'AltTexter can optionally share your name, email address, and basic site info (site URL, WordPress and PHP versions) with Freemius for licensing, account, and updates. This opt-in is optional: you can skip it and still connect to the AltTexter API from Settings → AltTexter to generate alt text within the free monthly allowance. Nothing is sent to Freemius until you choose Allow & Continue.', 'alttexter' );
 }
 
 /**
@@ -192,13 +192,17 @@ function alttexter_plugin_icon() {
 
 /**
  * Seed options without autoloading the API key on the front end.
+ *
+ * @param bool $network_wide Whether this is a network activation.
  */
-function alttexter_activate() {
+function alttexter_activate( $network_wide = false ) {
     alttexter_maybe_migrate_options();
 
     $seeds = array(
         AltTexter_Settings::SITE_TOKEN    => '',
+        AltTexter_Settings::SITE_SECRET   => '',
         AltTexter_Settings::API_BASE_URL  => AltTexter_Settings::DEFAULT_API_BASE_URL,
+        AltTexter_Settings::AUTO_ON_UPLOAD => '0',
         AltTexter_Settings::MONTHLY_USAGE => array( 'month' => '', 'count' => 0 ),
         AltTexter_Settings::RECENT_LOGS   => array(),
     );
@@ -207,7 +211,66 @@ function alttexter_activate() {
             add_option( $option, $default, '', false );
         }
     }
+
+    // One coherent first-run flow: land on Settings → AltTexter (Connect primary,
+    // Freemius opt-in optional). Freemius redirect_on_activation is already false.
+    if (
+        ! $network_wide
+        && ! ( defined( 'WP_CLI' ) && WP_CLI )
+        && ! is_network_admin()
+    ) {
+        set_transient( AltTexter_Settings::ACTIVATION_REDIRECT, 1, 30 );
+    }
 }
+
+/**
+ * Redirect once to Settings → AltTexter after activation (WordPress.org best practice).
+ *
+ * Skips bulk activation, network admin, WP-CLI, AJAX/REST, and users without manage_options.
+ */
+function alttexter_maybe_activation_redirect() {
+    if ( ! get_transient( AltTexter_Settings::ACTIVATION_REDIRECT ) ) {
+        return;
+    }
+
+    delete_transient( AltTexter_Settings::ACTIVATION_REDIRECT );
+
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- activation flag only.
+    if ( isset( $_GET['activate-multi'] ) ) {
+        return;
+    }
+
+    if ( is_network_admin() ) {
+        return;
+    }
+
+    if ( defined( 'WP_CLI' ) && WP_CLI ) {
+        return;
+    }
+
+    if ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) {
+        return;
+    }
+
+    if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+        return;
+    }
+
+    if ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) {
+        return;
+    }
+
+    wp_safe_redirect( admin_url( 'options-general.php?page=alttexter' ) );
+    // Tests set ALTTEXTER_EXIT_ON_REDIRECT to false so the harness can assert the redirect.
+    if ( ! defined( 'ALTTEXTER_EXIT_ON_REDIRECT' ) || ALTTEXTER_EXIT_ON_REDIRECT ) {
+        exit;
+    }
+}
+add_action( 'admin_init', 'alttexter_maybe_activation_redirect' );
 
 /**
  * Stop queued generation when the plugin is deactivated.
@@ -277,7 +340,7 @@ function alttexter_register_privacy_policy() {
         return;
     }
 
-    $content = '<p>' . esc_html__( 'AltTexter sends the selected image and the generation prompt to the AltTexter API (api.aixplugins.com) to write the alt text, when alt text is generated. A site token that identifies this site is stored in the WordPress database on this site. If you connect the plugin to Freemius, Freemius receives the site address and the administrator contact details in order to manage licensing and updates.', 'alttexter' ) . '</p>';
+    $content = '<p>' . esc_html__( 'AltTexter sends the selected image and the generation prompt to the AltTexter API (api.aixplugins.com) to write the alt text, when alt text is generated. A site token that identifies this site is stored in the WordPress database on this site. Connecting without the Freemius opt-in also stores a local site secret used only to prove ownership to the AltTexter API. If you opt in to Freemius, Freemius receives the site address and the administrator contact details in order to manage licensing and updates.', 'alttexter' ) . '</p>';
 
     wp_add_privacy_policy_content( 'AltTexter', wp_kses_post( $content ) );
 }
@@ -287,8 +350,14 @@ require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-settings.php';
 require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-usage.php';
 require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-cloud.php';
 require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-api.php';
+require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-seo.php';
 require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-hooks.php';
 require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-admin.php';
+require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-review.php';
+require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-auto.php';
+require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-bulk.php';
+require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-audit.php';
+require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-feedback.php';
 
 /*
  * Pro features: only in the premium build. Freemius strips this block and includes/pro/
@@ -296,15 +365,20 @@ require_once ALTTEXTER_PLUGIN_DIR . 'includes/class-alttexter-admin.php';
  *
  * All Freemius products on a site share ONE copy of the SDK (the newest one installed).
  * When that copy comes from another plugin's free build, its is__premium_only() method has
- * been stripped, so call it only when it exists and otherwise fall back to checking that
- * the premium-only folder shipped with this copy.
+ * been stripped, so call it only when it exists and otherwise fall back to is_premium().
+ * Always require the Pro folder to exist (CI free-build / Plugin Check strips it without
+ * rewriting Freemius markers the way Freemius's own free generator does).
  */
+$alttexter_pro_loader = ALTTEXTER_PLUGIN_DIR . 'includes/pro/loader.php';
 if (
-    method_exists( alttexter_fs(), 'is__premium_only' )
-        ? alttexter_fs()->is__premium_only()
-        : ( alttexter_fs()->is_premium() && file_exists( ALTTEXTER_PLUGIN_DIR . 'includes/pro/loader.php' ) )
+    file_exists( $alttexter_pro_loader )
+    && (
+        method_exists( alttexter_fs(), 'is__premium_only' )
+            ? alttexter_fs()->is__premium_only()
+            : alttexter_fs()->is_premium()
+    )
 ) {
-    require_once ALTTEXTER_PLUGIN_DIR . 'includes/pro/loader.php';
+    require_once $alttexter_pro_loader;
 }
 
 /**
@@ -364,8 +438,23 @@ function alttexter_init_plugin() {
     if ( class_exists( 'AltTexter_Hooks' ) ) {
         new AltTexter_Hooks();
     }
+    if ( class_exists( 'AltTexter_Auto' ) ) {
+        new AltTexter_Auto();
+    }
+    if ( class_exists( 'AltTexter_Review' ) ) {
+        AltTexter_Review::init();
+    }
+    if ( class_exists( 'AltTexter_Feedback' ) ) {
+        AltTexter_Feedback::init();
+    }
     if ( is_admin() && class_exists( 'AltTexter_Admin' ) ) {
         new AltTexter_Admin();
+    }
+    if ( is_admin() && class_exists( 'AltTexter_Bulk' ) ) {
+        new AltTexter_Bulk();
+    }
+    if ( is_admin() && class_exists( 'AltTexter_Audit' ) ) {
+        new AltTexter_Audit();
     }
 
     /**

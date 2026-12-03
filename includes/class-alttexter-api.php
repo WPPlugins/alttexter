@@ -105,16 +105,25 @@ class AltTexter_API {
 
         list( $prompt, $using_default ) = self::resolve_prompt( $attachment_id );
 
+        $prompt_payload = array(
+            'text'          => $prompt,
+            'using_default' => (bool) $using_default,
+        );
+
+        if ( class_exists( 'AltTexter_Seo' ) ) {
+            $keyphrase = AltTexter_Seo::get_focus_keyphrase( $attachment_id );
+            if ( '' !== $keyphrase ) {
+                $prompt_payload['focus_keyphrase'] = $keyphrase;
+            }
+        }
+
         $body = array(
             'image'  => array(
                 'mime'        => $mime_type,
                 'data_base64' => base64_encode( $image_data ),
                 'filename'    => sanitize_file_name( basename( $file_path ) ),
             ),
-            'prompt' => array(
-                'text'          => $prompt,
-                'using_default' => (bool) $using_default,
-            ),
+            'prompt' => $prompt_payload,
             'meta'   => array(
                 'plugin_version' => defined( 'ALTTEXTER_VERSION' ) ? ALTTEXTER_VERSION : '1',
                 /** This filter is documented in includes/class-alttexter-cloud.php */

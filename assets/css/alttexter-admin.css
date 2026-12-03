@@ -199,14 +199,14 @@
     margin: 0.35rem 0 0.85rem;
     border: none;
     border-radius: 999px;
-    background: #e4ede8;
+    background: var(--altx-accent-soft);
     overflow: hidden;
     appearance: none;
     -webkit-appearance: none;
 }
 
 .alttexter-app .alttexter-credit-meter::-webkit-meter-bar {
-    background: #e4ede8;
+    background: var(--altx-accent-soft);
     border: none;
     border-radius: 999px;
 }
@@ -217,12 +217,12 @@
 }
 
 .alttexter-app .alttexter-credit-meter::-webkit-meter-suboptimum-value {
-    background: #f59e0b;
+    background: var(--aix-warn);
     border-radius: 999px;
 }
 
 .alttexter-app .alttexter-credit-meter::-webkit-meter-even-less-good-value {
-    background: #ef4444;
+    background: var(--aix-danger);
     border-radius: 999px;
 }
 
@@ -252,13 +252,88 @@
     margin: 0;
 }
 
+/* ── First-run onboarding ────────────────────────────────────────────────── */
+.alttexter-app .alttexter-onboarding {
+    margin-bottom: 1rem;
+}
+
+.alttexter-app .alttexter-onboarding__intro,
+.alttexter-app .alttexter-onboarding__success {
+    margin: 0 0 0.85rem;
+    color: var(--altx-muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.alttexter-app .alttexter-onboarding__success {
+    color: var(--aix-success);
+    font-weight: 600;
+}
+
+.alttexter-app .alttexter-onboarding__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.alttexter-app .alttexter-onboarding__step {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin: 0;
+    padding: 0.55rem 0.65rem;
+    border-radius: var(--altx-radius, 8px);
+    border: 1px solid var(--altx-border-soft);
+    background: color-mix(in srgb, var(--altx-surface) 92%, var(--altx-accent-soft));
+}
+
+.alttexter-app .alttexter-onboarding__step.is-current {
+    border-color: color-mix(in srgb, var(--altx-accent) 40%, var(--altx-border));
+    background: color-mix(in srgb, var(--altx-accent) 8%, var(--altx-surface));
+}
+
+.alttexter-app .alttexter-onboarding__step.is-done {
+    opacity: 0.85;
+}
+
+.alttexter-app .alttexter-onboarding__num {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--altx-accent);
+    background: var(--altx-accent-soft);
+}
+
+.alttexter-app .alttexter-onboarding__step.is-done .alttexter-onboarding__num {
+    color: #fff;
+    background: var(--aix-success, #0a6650);
+}
+
+.alttexter-app .alttexter-onboarding__copy {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--altx-fg);
+}
+
+.alttexter-app .alttexter-onboarding__copy strong {
+    display: inline;
+    margin-right: 0.25rem;
+}
+
 /* ── Plan highlight card ─────────────────────────────────────────────────── */
 .alttexter-app .alttexter-plan-card {
     /* Opaque tint: mixing the translucent dark accent-soft let the light WP
        page show through (grey #6a7472 behind light text). */
     background: color-mix(in srgb, var(--altx-accent) 8%, var(--altx-surface));
-    border-color: color-mix(in srgb, var(--altx-accent) 25%, var(--altx-border));
-    border-left: 3px solid var(--altx-accent);
+    border: 1px solid color-mix(in srgb, var(--altx-accent) 32%, var(--altx-border));
 }
 
 .alttexter-app .alttexter-plan-card p {
@@ -448,7 +523,7 @@
     max-width: 32rem;
     height: 0.55rem;
     margin: 1rem 0;
-    background: #e4ede8;
+    background: var(--aix-accent-soft, #e6f5f0);
     border-radius: 999px;
     overflow: hidden;
 }
@@ -465,7 +540,7 @@
 .alttexter-app .alttexter-bulk-progress.alttexter-review-progress {
     max-width: 100%;
     height: 0.5rem;
-    background: #e4ede8;
+    background: var(--altx-accent-soft);
     border-radius: 999px;
 }
 
@@ -764,9 +839,9 @@
     border-radius: 50%;
     background: conic-gradient(
         var(--altx-accent) calc(var(--altx-score, 0) * 1%),
-        #e4ede8 calc(var(--altx-score, 0) * 1%)
+        var(--altx-accent-soft) calc(var(--altx-score, 0) * 1%)
     );
-    box-shadow: 0 0 0 2px rgba(10, 102, 80, 0.12);
+    box-shadow: 0 0 0 2px var(--altx-accent-glow);
 }
 
 .alttexter-app .alttexter-score-ring::before {
@@ -882,8 +957,7 @@
     margin: 0 0 1.25rem;
     padding: 1rem 1.25rem;
     background: color-mix(in srgb, var(--aix-warn) 12%, var(--altx-surface));
-    border: 1px solid var(--altx-warn-border);
-    border-left: 3px solid #f59e0b;
+    border: 1px solid var(--aix-warn);
     border-radius: var(--altx-radius);
     box-shadow: none;
 }

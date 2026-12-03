@@ -17,15 +17,29 @@ class AltTexter_Settings {
     /** @deprecated Legacy BYOK option; kept only so migration/uninstall can clean it up. */
     public const OPENAI_API_KEY = 'alttexter_openai_api_key';
     public const SITE_TOKEN     = 'alttexter_site_token';
+    /** Local ownership secret for Freemius-free site-key connects. */
+    public const SITE_SECRET    = 'alttexter_site_secret';
     public const API_BASE_URL   = 'alttexter_api_base_url';
 
     public const DEFAULT_API_BASE_URL = 'https://api.aixplugins.com';
+
+    /** When on (default), pass the post/product SEO focus keyphrase to the API. */
+    public const USE_FOCUS_KEYPHRASE = 'alttexter_use_focus_keyphrase';
 
     /** Local mirror of server-side usage (display only). */
     public const MONTHLY_USAGE     = 'alttexter_monthly_usage';
     public const RECENT_LOGS       = 'alttexter_recent_logs';
     public const OPTIONS_MIGRATED  = 'alttexter_options_migrated';
     public const LEGACY_NOTICE_SET = 'alttexter_legacy_key_notice_set';
+
+    public const AUTO_ON_UPLOAD = 'alttexter_auto_on_upload';
+    public const AUDIT_CACHE    = 'alttexter_audit_cache';
+
+    /** User meta / option: WordPress.org review prompt dismissed. */
+    public const WPORG_REVIEW_DISMISSED = 'alttexter_wporg_review_dismissed';
+
+    /** Transient: one-shot redirect to Settings → AltTexter after activation. */
+    public const ACTIVATION_REDIRECT = 'alttexter_do_activation_redirect';
 
     /**
      * Site-local option value.
@@ -74,16 +88,20 @@ class AltTexter_Settings {
         return array(
             self::OPENAI_API_KEY,
             self::SITE_TOKEN,
+            self::SITE_SECRET,
             self::API_BASE_URL,
+            self::USE_FOCUS_KEYPHRASE,
             self::MONTHLY_USAGE,
             self::RECENT_LOGS,
             self::OPTIONS_MIGRATED,
             self::LEGACY_NOTICE_SET,
-            'alttexter_auto_on_upload',
+            self::AUTO_ON_UPLOAD,
+            self::AUDIT_CACHE,
+            self::WPORG_REVIEW_DISMISSED,
+            'alttexter_wporg_review_pending',
             'alttexter_auto_apply',
             'alttexter_custom_prompt',
             'alttexter_weekly_fixed',
-            'alttexter_audit_cache',
             'alttexter_white_label',
             'alttexter_badge_enabled',
             'alttexter_badge_label',
@@ -100,7 +118,7 @@ class AltTexter_Settings {
     public static function deletable_network_option_names() {
         return array(
             'alttexter_network_inherit',
-            'alttexter_auto_on_upload',
+            self::AUTO_ON_UPLOAD,
             'alttexter_auto_apply',
             'alttexter_custom_prompt',
             'alttexter_white_label',

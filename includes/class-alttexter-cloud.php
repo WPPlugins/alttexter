@@ -30,6 +30,7 @@ class AltTexter_Cloud {
         'freemius_verification_failed',
         'upstream_error',
         'timeout',
+        'connect_superseded',
     );
 
     /**
@@ -105,6 +106,16 @@ class AltTexter_Cloud {
     }
 
     /**
+     * Whether Freemius has an opted-in install that can prove site ownership.
+     *
+     * @return bool
+     */
+    public static function freemius_ready() {
+        $fs = function_exists( 'alttexter_fs' ) ? alttexter_fs() : null;
+        return is_object( $fs ) && method_exists( $fs, 'is_registered' ) && $fs->is_registered();
+    }
+
+    /**
      * Payload sent to the hosted API to exchange a Freemius install for a site token.
      *
      * The API verifies the install and any license with Freemius and sets the
@@ -113,10 +124,11 @@ class AltTexter_Cloud {
      * @return array|WP_Error
      */
     public static function freemius_connect_payload() {
-        $fs = function_exists( 'alttexter_fs' ) ? alttexter_fs() : null;
-        if ( ! is_object( $fs ) || ! method_exists( $fs, 'is_registered' ) || ! $fs->is_registered() ) {
+        if ( ! self::freemius_ready() ) {
             return new WP_Error( 'not_registered', __( 'Connect Freemius first.', 'alttexter' ) );
         }
+
+        $fs = alttexter_fs();
 
         $site       = method_exists( $fs, 'get_site' ) ? $fs->get_site() : null;
         $install_id = ( is_object( $site ) && isset( $site->id ) ) ? (int) $site->id : 0;
@@ -129,6 +141,7 @@ class AltTexter_Cloud {
         $install_secret = ( is_object( $site ) && isset( $site->secret_key ) && is_string( $site->secret_key ) ) ? $site->secret_key : '';
 
         return array(
+            'mode'               => 'freemius',
             'install_id'         => $install_id,
             'license_id'         => $license_id, // null (not 0) when there is no license.
             'license_key'        => $license_key,
@@ -144,15 +157,62 @@ class AltTexter_Cloud {
     }
 
     /**
+     * Payload for Freemius-free site-key connect (WordPress.org free installs).
+     *
+     * Generates a local site secret once; the API stores only a hash and issues
+     * a free-plan site token with the usual per-site quota and rate limits.
+     *
+     * @return array
+     */
+    public static function site_key_connect_payload() {
+        $secret = AltTexter_Settings::get_local( AltTexter_Settings::SITE_SECRET, '' );
+        if ( ! is_string( $secret ) || strlen( $secret ) < 32 ) {
+            if ( function_exists( 'wp_generate_password' ) ) {
+                $secret = wp_generate_password( 64, false, false );
+            } else {
+                $secret = bin2hex( random_bytes( 32 ) );
+            }
+            update_option( AltTexter_Settings::SITE_SECRET, $secret, false );
+        }
+
+        return array(
+            'mode'        => 'site_key',
+            'site_url'    => (string) home_url(),
+            'site_secret' => $secret,
+        );
+    }
+
+    /**
+     * Best available connect payload: Freemius when opted in, otherwise site-key.
+     *
+     * @return array
+     */
+    public static function connect_payload() {
+        if ( self::freemius_ready() ) {
+            $payload = self::freemius_connect_payload();
+            if ( ! is_wp_error( $payload ) ) {
+                return $payload;
+            }
+        }
+
+        return self::site_key_connect_payload();
+    }
+
+    /**
      * Register this site with the API and store the returned token.
      *
      * @param array $payload Freemius connect payload (see self::freemius_connect_payload()).
      * @return array|WP_Error Decoded response (`site_token` removed) or error.
      */
     public static function connect( array $payload ) {
+        $seq = self::next_connect_seq();
+        $payload['connect_seq'] = $seq;
         $data = self::request( 'POST', 'alttexter/sites/connect', $payload, false, 20 );
         if ( is_wp_error( $data ) ) {
             return $data;
+        }
+        if ( self::read_connect_seq() !== $seq ) {
+            return new WP_Error( 'connect_superseded', __( 'Another connection replaced this one. Refresh and try again.', 'alttexter' ) );
         }
 
         $token = isset( $data['site_token'] ) && is_string( $data['site_token'] ) ? trim( $data['site_token'] ) : '';
@@ -164,6 +224,61 @@ class AltTexter_Cloud {
         unset( $data['site_token'] );
 
         return $data;
+    }
+
+    /**
+     * Atomically bump the per-site connect sequence used to reject stale Connect races.
+     *
+     * Uses INSERT IGNORE + UPDATE … LAST_INSERT_ID(option_value + 1) so MySQL/MariaDB
+     * return the counter value, not the wp_options AUTO_INCREMENT id (which the previous
+     * INSERT … ON DUPLICATE KEY UPDATE form leaked on the first insert).
+     *
+     * @return int
+     */
+    private static function next_connect_seq() {
+        $key = 'alttexter_connect_seq';
+        global $wpdb;
+        if ( isset( $wpdb ) && is_object( $wpdb ) && method_exists( $wpdb, 'query' ) && ! empty( $wpdb->options ) ) {
+            // Create the counter row once, then bump it atomically. The bump is an UPDATE so
+            // LAST_INSERT_ID() returns the new counter, not the options table's auto-increment id.
+            $wpdb->query(
+                $wpdb->prepare(
+                    "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, '0', 'no')",
+                    $key
+                )
+            );
+            $ok = $wpdb->query(
+                $wpdb->prepare(
+                    "UPDATE {$wpdb->options} SET option_value = LAST_INSERT_ID(option_value + 1) WHERE option_name = %s",
+                    $key
+                )
+            );
+            // Rows affected must be > 0; 0 means the counter row is missing — fall through.
+            if ( false !== $ok && (int) $ok > 0 ) {
+                $seq = (int) $wpdb->get_var( 'SELECT LAST_INSERT_ID()' );
+                if ( $seq > 0 ) {
+                    return $seq;
+                }
+            }
+        }
+        $seq = (int) get_option( $key, 0 ) + 1;
+        update_option( $key, $seq, false );
+        return $seq;
+    }
+
+    /**
+     * @return int
+     */
+    private static function read_connect_seq() {
+        $key = 'alttexter_connect_seq';
+        global $wpdb;
+        if ( isset( $wpdb ) && is_object( $wpdb ) && method_exists( $wpdb, 'get_var' ) && ! empty( $wpdb->options ) ) {
+            $val = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $key ) );
+            if ( null !== $val ) {
+                return (int) $val;
+            }
+        }
+        return (int) get_option( $key, 0 );
     }
 
     /**
@@ -269,7 +384,7 @@ class AltTexter_Cloud {
         if ( is_wp_error( $response ) ) {
             $message = $response->get_error_message();
             $code    = false !== stripos( $message, 'timed out' ) ? 'timeout' : 'network_error';
-            return new WP_Error( $code, $message );
+            return new WP_Error( $code, self::message_for( $code ) );
         }
 
         $status  = (int) wp_remote_retrieve_response_code( $response );
@@ -335,7 +450,7 @@ class AltTexter_Cloud {
             case 'license_inactive':
                 return __( 'Your AltTexter license is not active.', 'alttexter' );
             case 'quota_exceeded':
-                return __( 'You have used all of your AltTexter credits for this period.', 'alttexter' );
+                return __( 'You have used all of your free AltTexter credits for this month. Upgrade for a higher monthly allowance, or wait until next month.', 'alttexter' );
             case 'rate_limited':
                 return __( 'Too many requests. Please try again shortly.', 'alttexter' );
             case 'invalid_request':
@@ -346,8 +461,12 @@ class AltTexter_Cloud {
                 return __( 'This image is too large to process.', 'alttexter' );
             case 'freemius_verification_failed':
                 return __( 'Could not verify your Freemius license.', 'alttexter' );
+            case 'connect_superseded':
+                return __( 'Another connection replaced this one. Refresh and try again.', 'alttexter' );
             case 'timeout':
                 return __( 'The AltTexter API timed out.', 'alttexter' );
+            case 'network_error':
+                return __( 'Could not reach the AltTexter API. Check your site\'s outbound HTTPS access and try again.', 'alttexter' );
             case 'upstream_error':
                 return __( 'The AltTexter API had a temporary problem. Please try again.', 'alttexter' );
             default:
